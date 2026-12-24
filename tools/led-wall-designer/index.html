@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartAVTool — LED Wall Designer</title>
+<meta name="description" content="Free LED wall calculator: cabinet layout, resolution, Novastar & Colorlight controller selection, Cat6 and power cabling direction planner with PDF export.">
+<link rel="icon" href="logo/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="logo/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="logo/favicon-192.png">
+<link rel="apple-touch-icon" href="logo/favicon-180.png">
+<meta name="theme-color" content="#0E7C86">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root{
+  --ink:#0E1B2A; --ink-soft:#41505F; --ink-mute:#7A8794;
+  --bg:#EFF2F0; --panel:#FFFFFF; --line:#D8DEDC; --line-soft:#E7EBE9;
+  --teal:#0E7C86; --teal-deep:#0A5A62; --teal-soft:#E3F1F2;
+  --amber:#B45309; --amber-soft:#FBEEDD;
+  --radius:10px;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+body{font-family:'Inter',system-ui,sans-serif; background:var(--bg); color:var(--ink); font-size:15px; line-height:1.6;}
+h1,h2,h3,.brand{font-family:'Space Grotesk',sans-serif;}
+.wrap{max-width:1060px; margin:0 auto; padding:0 20px;}
+header{border-bottom:1px solid var(--line); background:var(--panel);}
+.topbar{display:flex; align-items:center; justify-content:space-between; padding:10px 0;}
+.brand{cursor:pointer; display:flex; align-items:center;}
+.brand img{height:46px; width:auto; display:block;}
+@media(max-width:560px){.brand img{height:38px;}}
+.tagline{font-size:13px; color:var(--ink-mute);}
+main{padding:34px 0 60px;}
+.view{display:none;} .view.active{display:block;}
+
+/* ---------- Home ---------- */
+.hero h1{font-size:30px; font-weight:600; letter-spacing:-0.02em; margin-bottom:8px;}
+.hero p{color:var(--ink-soft); max-width:620px; margin-bottom:30px;}
+.tools{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px;}
+.tool-card{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:24px; cursor:pointer; transition:border-color .15s, transform .15s; position:relative;}
+.tool-card:hover{border-color:var(--teal); transform:translateY(-2px);}
+.tool-card.soon{cursor:default; opacity:.62;}
+.tool-card.soon:hover{border-color:var(--line); transform:none;}
+.tool-ico{width:46px; height:46px; border-radius:11px; background:var(--teal-soft); color:var(--teal-deep); display:flex; align-items:center; justify-content:center; margin-bottom:14px;}
+.tool-ico svg{width:24px; height:24px;}
+.tool-card h3{font-size:17px; font-weight:600; margin-bottom:5px;}
+.tool-card p{font-size:13.5px; color:var(--ink-soft);}
+.badge-soon{position:absolute; top:14px; right:14px; font-size:11px; font-weight:600; letter-spacing:.04em; color:var(--ink-mute); border:1px solid var(--line); padding:3px 9px; border-radius:99px; background:var(--bg);}
+.badge-live{position:absolute; top:14px; right:14px; font-size:11px; font-weight:600; letter-spacing:.04em; color:var(--teal-deep); padding:3px 9px; border-radius:99px; background:var(--teal-soft);}
+
+/* ---------- LED tool ---------- */
+.backlink{display:inline-flex; align-items:center; gap:6px; font-size:13.5px; color:var(--ink-soft); cursor:pointer; margin-bottom:18px; border:none; background:none; font-family:inherit;}
+.backlink:hover{color:var(--teal-deep);}
+.page-title{font-size:24px; font-weight:600; letter-spacing:-0.02em; margin-bottom:4px;}
+.page-sub{font-size:14px; color:var(--ink-soft); margin-bottom:24px;}
+.grid2{display:grid; grid-template-columns:400px 1fr; gap:20px; align-items:start;}
+@media(max-width:860px){.grid2{grid-template-columns:1fr;}}
+.card{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px;}
+.card + .card{margin-top:16px;}
+.card h3{font-size:15px; font-weight:600; margin-bottom:14px; display:flex; align-items:center; gap:8px;}
+.stepnum{width:22px; height:22px; border-radius:6px; background:var(--ink); color:#fff; font-size:12px; display:inline-flex; align-items:center; justify-content:center; font-family:'Space Grotesk';}
+label{display:block; font-size:12.5px; font-weight:500; color:var(--ink-soft); margin-bottom:5px;}
+input,select{width:100%; height:38px; border:1px solid var(--line); border-radius:8px; padding:0 11px; font-size:14px; font-family:inherit; background:#fff; color:var(--ink);}
+input:focus,select:focus{outline:none; border-color:var(--teal); box-shadow:0 0 0 3px var(--teal-soft);}
+.row2{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+.row3{display:grid; grid-template-columns:1fr 1fr 92px; gap:12px;}
+.field{margin-bottom:13px;}
+.seg{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:13px;}
+.seg button{height:38px; border:1px solid var(--line); background:#fff; border-radius:8px; font-size:13.5px; font-weight:500; font-family:inherit; cursor:pointer; color:var(--ink-soft);}
+.seg button.on{background:var(--ink); color:#fff; border-color:var(--ink);}
+.model-spec{font-size:12.5px; color:var(--ink-mute); background:var(--bg); border-radius:8px; padding:9px 12px; margin-top:-4px; margin-bottom:13px; line-height:1.55;}
+.btn{width:100%; height:44px; border:none; border-radius:9px; background:var(--teal); color:#fff; font-size:15px; font-weight:600; font-family:'Space Grotesk'; cursor:pointer; letter-spacing:.01em;}
+.btn:hover{background:var(--teal-deep);}
+.btn.ghost{background:#fff; color:var(--ink); border:1px solid var(--line); font-weight:500;}
+.btn.ghost:hover{border-color:var(--ink-soft); background:#fff;}
+details.adv{margin:4px 0 14px; border:1px dashed var(--line); border-radius:9px; padding:10px 12px;}
+details.adv summary{font-size:13px; font-weight:500; color:var(--ink-soft); cursor:pointer; list-style:none; display:flex; align-items:center; gap:6px;}
+details.adv summary::before{content:'▸'; font-size:11px; transition:transform .15s;}
+details.adv[open] summary::before{transform:rotate(90deg);}
+details.adv .inner{padding-top:12px;}
+.err{background:#FBE9E9; color:#8C2B2B; border-radius:8px; padding:10px 13px; font-size:13.5px; margin-top:12px; display:none;}
+
+/* ---------- Results ---------- */
+.res-empty{border:1.5px dashed var(--line); border-radius:14px; padding:60px 30px; text-align:center; color:var(--ink-mute); font-size:14px;}
+.metrics{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:11px; margin-bottom:16px;}
+.metric{background:var(--panel); border:1px solid var(--line); border-radius:11px; padding:13px 15px;}
+.metric .k{font-size:11.5px; font-weight:500; color:var(--ink-mute); letter-spacing:.02em; margin-bottom:3px;}
+.metric .v{font-size:19px; font-weight:600; font-family:'Space Grotesk'; letter-spacing:-0.01em;}
+.metric .s{font-size:12px; color:var(--ink-mute); margin-top:2px;}
+.ctrl-wrap{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px;}
+@media(max-width:560px){.ctrl-wrap{grid-template-columns:1fr;}}
+.ctrl-card{background:var(--ink); color:#fff; border-radius:11px; padding:15px 17px; display:flex; gap:14px; align-items:center;}
+.ctrl-card.alt{background:var(--panel); color:var(--ink); border:1px solid var(--line);}
+.ctrl-card img{width:86px; height:64px; object-fit:contain; background:#fff; border-radius:8px; padding:4px; flex:none;}
+.ctrl-card .k{font-size:10.5px; letter-spacing:.05em; margin-bottom:2px; color:#8FB8BD; font-weight:600;}
+.ctrl-card.alt .k{color:var(--ink-mute);}
+.ctrl-card .v{font-size:16px; font-weight:600; font-family:'Space Grotesk'; line-height:1.3;}
+.ctrl-card .s{font-size:12px; margin-top:3px; color:#B9C6D1; line-height:1.5;}
+.ctrl-card.alt .s{color:var(--ink-mute);}
+.planner-head{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:13px;}
+.toggle{display:inline-flex; border:1px solid var(--line); border-radius:8px; overflow:hidden;}
+.toggle button{height:32px; padding:0 14px; border:none; background:#fff; font-size:13px; font-weight:500; font-family:inherit; cursor:pointer; color:var(--ink-soft);}
+.toggle button.on{background:var(--teal); color:#fff;}
+.toggle button.on.pwr{background:var(--amber);}
+.plan-controls{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-bottom:14px;}
+#planSvg{width:100%; height:auto; background:repeating-linear-gradient(0deg,transparent,transparent 19px,var(--line-soft) 19px,var(--line-soft) 20px),repeating-linear-gradient(90deg,transparent,transparent 19px,var(--line-soft) 19px,var(--line-soft) 20px); border:1px solid var(--line-soft); border-radius:10px;}
+.legend{display:flex; gap:14px; flex-wrap:wrap; margin-top:10px; font-size:12.5px; color:var(--ink-soft);}
+.legend .sw{display:inline-block; width:11px; height:11px; border-radius:3px; margin-right:5px; vertical-align:-1px;}
+.note{background:var(--amber-soft); color:var(--amber); border-radius:8px; padding:10px 13px; font-size:13px; margin-top:12px; display:none; line-height:1.55;}
+#wallCv{width:100%; height:auto; border:1px solid var(--line-soft); border-radius:10px; background:#fff;}
+.chk{display:inline-flex; align-items:center; gap:6px; font-size:12.5px; color:var(--ink-soft); margin:0; cursor:pointer;}
+.chk input{width:auto; height:auto; margin:0;}
+.mgrid{display:grid; grid-template-columns:repeat(4,1fr); gap:9px; margin-top:12px;}
+.mgrid div{background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:9px; text-align:center;}
+.mgrid .k{font-size:11px; color:var(--ink-mute);}
+.mgrid .v{font-size:14px; font-weight:600; font-family:'Space Grotesk'; margin-top:2px;}
+.boq-row{display:flex; justify-content:space-between; gap:12px; padding:9px 2px; border-bottom:1px solid var(--line-soft); font-size:13.5px;}
+.boq-row:last-child{border-bottom:none;}
+.boq-row span{color:var(--ink-soft);}
+.boq-row strong{font-weight:600; text-align:right;}
+.acc-tbl{width:100%; border-collapse:collapse; margin-top:14px; font-size:13px;}
+.acc-tbl th{text-align:left; font-size:11px; font-weight:600; letter-spacing:.03em; color:var(--ink-mute); border-bottom:1px solid var(--line); padding:7px 6px;}
+.acc-tbl th:nth-child(2),.acc-tbl th:nth-child(3){text-align:right;}
+.acc-tbl td{padding:8px 6px; border-bottom:1px solid var(--line-soft);}
+.acc-tbl td:nth-child(2),.acc-tbl td:nth-child(3){text-align:right; font-variant-numeric:tabular-nums;}
+.acc-tbl td.pn{font-size:11.5px; color:var(--ink-mute);}
+.acc-tbl tr:last-child td{border-bottom:none;}
+.acc-note{font-size:11.5px; color:var(--ink-mute); margin-top:10px; line-height:1.55;}
+.toast{position:fixed; right:20px; bottom:20px; background:var(--ink); color:#fff; padding:11px 16px; border-radius:9px; font-size:13px; opacity:0; transform:translateY(10px); pointer-events:none; transition:.25s; z-index:30;}
+.toast.show{opacity:1; transform:none;}
+footer{border-top:1px solid var(--line); padding:20px 0 26px; font-size:12.5px; color:var(--ink-mute);}
+@media(max-width:560px){.row2,.row3{grid-template-columns:1fr;} .hero h1{font-size:24px;}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap topbar">
+  <div class="brand" onclick="go('home')"><img src="logo/logo-header.png" alt="SmartAVTool — smart solutions, AV better"></div>
+  <div class="tagline">Pro AV system calculators</div>
+</div></header>
+
+<main class="wrap">
+
+<!-- ================= HOME ================= -->
+<section id="view-home" class="view active">
+  <div class="hero">
+    <h1>Smart solutions. AV better.</h1>
+    <p>Free engineering calculators for system integrators — LED walls, CCTV storage and PA audio. Built by an integrator, for integrators.</p>
+  </div>
+  <div class="tools">
+    <div class="tool-card" onclick="go('led')">
+      <span class="badge-live">Live</span>
+      <div class="tool-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M9 4v13M15 4v13M3 10.5h18M8 21h8M12 17v4"/></svg></div>
+      <h3>LED Wall Designer</h3>
+      <p>Cabinet layout, resolution, Novastar &amp; Colorlight controllers, Cat6 &amp; power cabling plan with PDF export.</p>
+    </div>
+    <div class="tool-card soon">
+      <span class="badge-soon">Coming soon</span>
+      <div class="tool-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8l10-4 2 5-10 4z"/><circle cx="7" cy="11.5" r="2.6"/><path d="M16 9l4-1.5M13 18h7M16.5 15v6"/></svg></div>
+      <h3>CCTV Storage Calculator</h3>
+      <p>HDD sizing by camera count, resolution, FPS, codec and retention days.</p>
+    </div>
+    <div class="tool-card soon">
+      <span class="badge-soon">Coming soon</span>
+      <div class="tool-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M11 5L6 9H3v6h3l5 4zM15.5 8.5a5 5 0 010 7M18.5 6a9 9 0 010 12"/></svg></div>
+      <h3>PA / Audio Designer</h3>
+      <p>Speaker count by room size, amplifier wattage and zone planning for DSPPA systems.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LED DESIGNER ================= -->
+<section id="view-led" class="view">
+  <button class="backlink" onclick="go('home')">← All tools</button>
+  <h2 class="page-title">LED Wall Designer</h2>
+  <p class="page-sub">Lampro displays · Novastar &amp; Colorlight control — layout, resolution, power &amp; cabling in one report.</p>
+
+  <div class="grid2">
+    <div><!-- LEFT: inputs -->
+      <div class="card">
+        <h3><span class="stepnum">1</span> Product type</h3>
+        <div class="seg" id="typeSeg">
+          <button data-t="fixed" class="on">Fixed</button>
+          <button data-t="module">Module</button>
+          <button data-t="rental">Rental</button>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label>Environment</label>
+            <select id="env"><option value="indoor">Indoor</option><option value="outdoor">Outdoor</option></select>
+          </div>
+          <div class="field">
+            <label>Controller brand</label>
+            <select id="ctlBrand"><option value="nova">Novastar</option><option value="cl">Colorlight</option></select>
+          </div>
+        </div>
+        <div class="field">
+          <label id="modelLabel">Cabinet model</label>
+          <select id="model"></select>
+        </div>
+        <div class="model-spec" id="modelSpec"></div>
+        <div class="field" id="orientField">
+          <label>Orientation <span id="orientHint" style="font-weight:400; color:var(--ink-mute);"></span></label>
+          <select id="orient">
+            <option value="p">Portrait (as datasheet)</option>
+            <option value="l">Landscape (rotated 90°)</option>
+          </select>
+        </div>
+        <div class="field" id="mountField">
+          <label>Mount type</label>
+          <select id="mount">
+            <option>Bracket</option><option>Steel Structure</option><option value="manual">Manual (type below)</option>
+          </select>
+          <input type="text" id="mountManual" placeholder="Custom mount description" style="display:none; margin-top:8px;">
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><span class="stepnum">2</span> Wall &amp; project</h3>
+        <div class="row3">
+          <div class="field"><label>Wall width</label><input type="number" id="ww" value="5" step="0.01" min="0.01"></div>
+          <div class="field"><label>Wall height</label><input type="number" id="wh" value="3" step="0.01" min="0.01"></div>
+          <div class="field"><label>Unit</label>
+            <select id="unit"><option value="m">m</option><option value="cm">cm</option><option value="mm">mm</option><option value="ft">ft</option><option value="in">in</option></select>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field"><label>Project name</label><input type="text" id="pname" placeholder="Lobby video wall"></div>
+          <div class="field"><label>Client</label><input type="text" id="cname" placeholder="Client name"></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label>Fit priority</label>
+            <select id="fitPri">
+              <option value="cov">Maximum coverage</option>
+              <option value="16:9">Closest to 16:9</option>
+              <option value="4:3">Closest to 4:3</option>
+            </select>
+          </div>
+          <div class="field"><label>Alignment</label>
+            <select id="align">
+              <option value="center">Center</option>
+              <option value="top">Top</option><option value="bottom">Bottom</option>
+              <option value="left">Left</option><option value="right">Right</option>
+            </select>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field"><label>Side gap (mm)</label><input type="number" id="gapX" value="0" step="10" min="0"></div>
+          <div class="field"><label>Top/bottom gap (mm)</label><input type="number" id="gapY" value="0" step="10" min="0"></div>
+        </div>
+        <details class="adv"><summary>Advanced settings</summary><div class="inner">
+          <div class="row2">
+            <div class="field"><label>Pixels per Cat6 port</label><input type="number" id="portPx" value="650000" step="1000"></div>
+            <div class="field"><label>Power breaker (A)</label><input type="number" id="brkA" value="10" step="1"></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label>Mains voltage (V)</label><input type="number" id="volt" value="220" step="1"></div>
+            <div class="field"><label>Circuit load factor</label><input type="number" id="loadF" value="0.8" step="0.05" min="0.3" max="1"></div>
+          </div>
+          <div class="field">
+            <label>Max units per power chain <span style="font-weight:400; color:var(--ink-mute);">— cable / connector limit, blank = breaker only</span></label>
+            <input type="number" id="chainMax" placeholder="e.g. 11" step="1" min="1">
+          </div>
+        </div></details>
+        <button class="btn" onclick="calc()">Calculate design</button>
+        <div class="err" id="errBox"></div>
+      </div>
+    </div>
+
+    <div><!-- RIGHT: results -->
+      <div class="res-empty" id="resEmpty">Enter wall size and press <b>Calculate design</b> —<br>layout, controller and cabling plan will appear here.</div>
+      <div id="resWrap" style="display:none;">
+        <div class="card" style="margin-bottom:16px;">
+          <div class="planner-head">
+            <h3 style="margin:0;">Wall preview</h3>
+            <label class="chk"><input type="checkbox" id="showNums" checked onchange="drawWall()"> Cabinet numbers</label>
+          </div>
+          <canvas id="wallCv" width="900" height="520"></canvas>
+          <div class="mgrid" id="marginGrid"></div>
+        </div>
+        <div class="metrics" id="metrics"></div>
+        <div class="ctrl-wrap" id="ctrlWrap"></div>
+        <div class="card">
+          <div class="planner-head">
+            <h3 style="margin:0;">Cabling planner</h3>
+            <div class="toggle">
+              <button id="tgData" class="on" onclick="setPlanView('data')">Cat6 data</button>
+              <button id="tgPwr" onclick="setPlanView('pwr')">Power</button>
+            </div>
+          </div>
+          <div class="plan-controls">
+            <div><label>Port break</label>
+              <select id="cmode" onchange="renderPlan()">
+                <option value="serp">Anywhere — fill each port fully</option>
+                <option value="col">Line boundary only</option>
+              </select></div>
+            <div><label>Signal entry</label>
+              <select id="entry" onchange="renderPlan()">
+                <option value="bl">Bottom left</option><option value="tl">Top left</option>
+                <option value="br">Bottom right</option><option value="tr">Top right</option>
+              </select></div>
+            <div><label>Priority</label>
+              <select id="prio" onchange="renderPlan()">
+                <option value="v">Vertical (bottom↕top)</option>
+                <option value="h">Horizontal (left↔right)</option>
+              </select></div>
+          </div>
+          <svg id="planSvg" xmlns="http://www.w3.org/2000/svg"></svg>
+          <div class="legend" id="planLegend"></div>
+          <div class="note" id="planNote"></div>
+        </div>
+        <div class="card" style="margin-top:16px;">
+          <h3>Bill of quantities</h3>
+          <div id="boq"></div>
+        </div>
+        <div style="margin-top:16px; display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+          <button class="btn" onclick="makePDF()">⬇ Download PDF report</button>
+          <button class="btn ghost" onclick="window.scrollTo({top:0,behavior:'smooth'})">Edit inputs</button>
+        </div>
+        <div style="margin-top:10px; display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px;">
+          <button class="btn ghost" onclick="saveProject()">Save project</button>
+          <button class="btn ghost" onclick="loadProject()">Load saved</button>
+          <button class="btn ghost" onclick="copyBOQ()">Copy BOQ</button>
+        </div>
+        <div class="toast" id="toast"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer><div class="wrap">SmartAVTool.com — free AV engineering calculators. Specifications are indicative; always confirm with the manufacturer datasheet before ordering.</div></footer>
+<script>
+/* =====================================================================
+   PRODUCT DATABASE — Lampro series (from official planning data)
+   Fixed & rental: per-cabinet values.  Modules: per-module values with
+   rcLoad (modules per receiving card) and psuLoad (modules per PSU).
+===================================================================== */
+const MODELS = [
+ /* -------- FIXED · INDOOR -------- */
+ /* LDAII series (datasheet V1.0 2024-07-24): cabinet 640×480×60mm = 0.3072 m²
+    Input power max 488 W/m² → 150 W/cabinet · typical 146 W/m² → 45 W/cabinet
+    Weight 7.8 kg · refresh 3840Hz · IP30 · AC200-240V */
+ {id:'LMINI-0937', type:'fixed', env:'indoor', name:'Lmini P0.9375', pitch:0.9375, w:600,h:337.5, pxW:640,pxH:360, nits:600, pMax:105,pAvg:35, kg:5.5},
+ {id:'LMINI-125',  type:'fixed', env:'indoor', name:'Lmini P1.25',   pitch:1.25,   w:600,h:337.5, pxW:480,pxH:270, nits:600, pMax:90, pAvg:30, kg:5.5},
+ {id:'LMINI-156',  type:'fixed', env:'indoor', name:'Lmini P1.5625', pitch:1.5625, w:600,h:337.5, pxW:384,pxH:216, nits:600, pMax:75, pAvg:25, kg:5.5},
+ {id:'LDAII-125',  type:'fixed', env:'indoor', name:'LDAII P1.25',   pitch:1.25,   w:640,h:480, pxW:512,pxH:384, nits:600, pMax:150,pAvg:45, kg:7.8, refresh:3840, ip:'IP30'},
+ {id:'LDAII-153',  type:'fixed', env:'indoor', name:'LDAII P1.538',  pitch:1.538,  w:640,h:480, pxW:416,pxH:312, nits:600, pMax:150,pAvg:45, kg:7.8, refresh:3840, ip:'IP30'},
+ {id:'LDAII-183',  type:'fixed', env:'indoor', name:'LDAII P1.839',  pitch:1.839,  w:640,h:480, pxW:348,pxH:261, nits:600, pMax:150,pAvg:45, kg:7.8, refresh:3840, ip:'IP30'},
+ {id:'LDAII-200',  type:'fixed', env:'indoor', name:'LDAII P2',      pitch:2,      w:640,h:480, pxW:320,pxH:240, nits:600, pMax:150,pAvg:45, kg:7.8, refresh:3840, ip:'IP30'},
+ {id:'LDAII-250',  type:'fixed', env:'indoor', name:'LDAII P2.5',    pitch:2.5,    w:640,h:480, pxW:256,pxH:192, nits:500, pMax:150,pAvg:45, kg:7.8, refresh:3840, ip:'IP30'},
+ {id:'LDAII-307',  type:'fixed', env:'indoor', name:'LDAII P3.076',  pitch:3.076,  w:640,h:480, pxW:208,pxH:156, nits:600, pMax:150,pAvg:45, kg:7.8, refresh:3840, ip:'IP30'},
+ {id:'LDAII-400',  type:'fixed', env:'indoor', name:'LDAII P4',      pitch:4,      w:640,h:480, pxW:160,pxH:120, nits:600, pMax:150,pAvg:45, kg:7.8, refresh:3840, ip:'IP30'},
+ /* -------- FIXED · OUTDOOR -------- */
+ {id:'LSK-26-5000', type:'fixed', env:'outdoor', name:'LSK P2.6 · 5000 nits', pitch:2.6, w:500,h:1000, pxW:192,pxH:384, nits:5000, pMax:332,pAvg:250},
+ {id:'LSK-29-5000', type:'fixed', env:'outdoor', name:'LSK P2.9 · 5000 nits', pitch:2.9, w:500,h:1000, pxW:172,pxH:344, nits:5000, pMax:402,pAvg:134},
+ {id:'LSK-39-5000', type:'fixed', env:'outdoor', name:'LSK P3.9 · 5000 nits', pitch:3.9, w:500,h:1000, pxW:128,pxH:256, nits:5000, pMax:351,pAvg:117},
+ {id:'LSK-39-6500', type:'fixed', env:'outdoor', name:'LSK P3.9 · 6500 nits', pitch:3.9, w:500,h:1000, pxW:128,pxH:256, nits:6500, pMax:375,pAvg:125},
+ {id:'LXII-29', type:'fixed', env:'outdoor', name:'LXII P2.9 · 5500 nits', pitch:2.9, w:500,h:1000, pxW:172,pxH:344, nits:5500, pMax:324,pAvg:108},
+ {id:'LXII-39', type:'fixed', env:'outdoor', name:'LXII P3.9 · 5500 nits', pitch:3.9, w:500,h:1000, pxW:128,pxH:256, nits:5500, pMax:324,pAvg:108},
+ {id:'LST-4-5500',  type:'fixed', env:'outdoor', name:'LST P4 · 5500 nits',   pitch:4.44, w:960,h:960, pxW:216,pxH:216, nits:5500,  pMax:650,pAvg:216},
+ {id:'LST-6-6000',  type:'fixed', env:'outdoor', name:'LST P6 · 6000 nits',   pitch:6.67, w:960,h:960, pxW:143,pxH:143, nits:6000,  pMax:640,pAvg:207},
+ {id:'LST-6-7500',  type:'fixed', env:'outdoor', name:'LST P6 · 7500 nits',   pitch:6.67, w:960,h:960, pxW:143,pxH:143, nits:7500,  pMax:740,pAvg:236},
+ {id:'LST-8-6000',  type:'fixed', env:'outdoor', name:'LST P8 · 6000 nits',   pitch:8,    w:960,h:960, pxW:120,pxH:120, nits:6000,  pMax:600,pAvg:200},
+ {id:'LST-8-10000', type:'fixed', env:'outdoor', name:'LST P8 · 10000 nits',  pitch:8,    w:960,h:960, pxW:120,pxH:120, nits:10000, pMax:710,pAvg:237},
+ {id:'LST-10-6000', type:'fixed', env:'outdoor', name:'LST P10 · 6000 nits',  pitch:10,   w:960,h:960, pxW:96, pxH:96,  nits:6000,  pMax:600,pAvg:200},
+ {id:'LST-10-7500', type:'fixed', env:'outdoor', name:'LST P10 · 7500 nits',  pitch:10,   w:960,h:960, pxW:96, pxH:96,  nits:7500,  pMax:750,pAvg:237},
+ {id:'LST-10-10000',type:'fixed', env:'outdoor', name:'LST P10 · 10000 nits', pitch:10,   w:960,h:960, pxW:96, pxH:96,  nits:10000, pMax:710,pAvg:237},
+ /* -------- RENTAL · INDOOR -------- */
+ {id:'RN-26',  type:'rental', env:'indoor', name:'RN P2.6 (500×500)',   pitch:2.6, w:500,h:500,  pxW:192,pxH:192, nits:800, pMax:120,pAvg:40},
+ {id:'LRS-26', type:'rental', env:'indoor', name:'LRS P2.6 (500×1000)', pitch:2.6, w:500,h:1000, pxW:192,pxH:384, nits:800, pMax:465,pAvg:155},
+ {id:'LRS-29', type:'rental', env:'indoor', name:'LRS P2.9 (500×1000)', pitch:2.9, w:500,h:1000, pxW:172,pxH:344, nits:800, pMax:420,pAvg:140},
+ {id:'LRS-39', type:'rental', env:'indoor', name:'LRS P3.9 (500×1000)', pitch:3.9, w:500,h:1000, pxW:128,pxH:256, nits:800, pMax:450,pAvg:150},
+ /* -------- RENTAL · OUTDOOR -------- */
+ {id:'LRS-39-O', type:'rental', env:'outdoor', name:'LRS P3.9 (500×1000)', pitch:3.9, w:500,h:1000, pxW:128,pxH:256, nits:4500, pMax:600,pAvg:200},
+ {id:'LRS-48-O', type:'rental', env:'outdoor', name:'LRS P4.8 (500×1000)', pitch:4.8, w:500,h:1000, pxW:104,pxH:208, nits:4500, pMax:540,pAvg:180},
+ {id:'LRS-78-O', type:'rental', env:'outdoor', name:'LRS P7.8 (500×1000)', pitch:7.8, w:500,h:1000, pxW:64, pxH:128, nits:4500, pMax:525,pAvg:175},
+ /* -------- MODULE · INDOOR (LC & LW series) — exact values from moduleData -------- */
+ {id:'LC1.25P',  type:'module', env:'indoor', name:'LC1.25P',  pitch:1.25,  w:320,h:160, pxW:256,pxH:128, pMax:30.0032,  rcLoad:8,  psuLoad:6},
+ {id:'LC1.538P', type:'module', env:'indoor', name:'LC1.538P', pitch:1.538, w:320,h:160, pxW:208,pxH:104, pMax:24.9856,  rcLoad:8,  psuLoad:6},
+ {id:'LC1.538P(HUB75)', type:'module', env:'indoor', name:'LC1.538P (HUB75)', pitch:1.538, w:320,h:160, pxW:208,pxH:104, pMax:24.9856, rcLoad:8, psuLoad:6},
+ {id:'LC1.839P', type:'module', env:'indoor', name:'LC1.839P', pitch:1.839, w:320,h:160, pxW:174,pxH:87,  pMax:24.9856,  rcLoad:8,  psuLoad:6},
+ {id:'LC1.86P',  type:'module', env:'indoor', name:'LC1.86P',  pitch:1.86,  w:320,h:160, pxW:172,pxH:86,  pMax:15.36,    rcLoad:8,  psuLoad:6},
+ {id:'LC2P',     type:'module', env:'indoor', name:'LC2P',     pitch:2,     w:320,h:160, pxW:160,pxH:80,  pMax:24.9856,  rcLoad:8,  psuLoad:6},
+ {id:'LC2.5P',   type:'module', env:'indoor', name:'LC2.5P',   pitch:2.5,   w:320,h:160, pxW:128,pxH:64,  pMax:24.9856,  rcLoad:16, psuLoad:6},
+ {id:'LC3P',     type:'module', env:'indoor', name:'LC3P',     pitch:3,     w:192,h:192, pxW:64, pxH:64,  pMax:20.017152,rcLoad:32, psuLoad:8},
+ {id:'LC3.076P', type:'module', env:'indoor', name:'LC3.076P', pitch:3.076, w:320,h:160, pxW:104,pxH:52,  pMax:24.9856,  rcLoad:16, psuLoad:6},
+ {id:'LC4P',     type:'module', env:'indoor', name:'LC4P',     pitch:4,     w:320,h:160, pxW:80, pxH:40,  pMax:24.9856,  rcLoad:16, psuLoad:6},
+ {id:'LW1.25',   type:'module', env:'indoor', name:'LW1.25',   pitch:1.25,  w:320,h:160, pxW:256,pxH:128, pMax:21.248,   rcLoad:4,  psuLoad:8},
+ {id:'LW1.538',  type:'module', env:'indoor', name:'LW1.538',  pitch:1.538, w:320,h:160, pxW:208,pxH:104, pMax:16.0256,  rcLoad:8,  psuLoad:8},
+ {id:'LW1.86',   type:'module', env:'indoor', name:'LW1.86',   pitch:1.86,  w:320,h:160, pxW:172,pxH:86,  pMax:20.0192,  rcLoad:12, psuLoad:8},
+ {id:'LW2',      type:'module', env:'indoor', name:'LW2',      pitch:2,     w:320,h:160, pxW:160,pxH:80,  pMax:15.0016,  rcLoad:15, psuLoad:8},
+ {id:'LW2.5',    type:'module', env:'indoor', name:'LW2.5',    pitch:2.5,   w:320,h:160, pxW:128,pxH:64,  pMax:16.7936,  rcLoad:16, psuLoad:8},
+ {id:'LW3.076',  type:'module', env:'indoor', name:'LW3.076',  pitch:3.076, w:320,h:160, pxW:104,pxH:52,  pMax:22.016,   rcLoad:16, psuLoad:8},
+ /* -------- MODULE · OUTDOOR (LC…PO series) -------- */
+ {id:'LC2.5PO',   type:'module', env:'outdoor', name:'LC2.5PO',   pitch:2.5,   w:320,h:160, pxW:128,pxH:64, pMax:45.0048,  rcLoad:16, psuLoad:4},
+ {id:'LC3.076PO', type:'module', env:'outdoor', name:'LC3.076PO', pitch:3.076, w:320,h:160, pxW:104,pxH:52, pMax:45.0048,  rcLoad:16, psuLoad:4},
+ {id:'LC4PO',     type:'module', env:'outdoor', name:'LC4PO',     pitch:4,     w:320,h:160, pxW:80, pxH:40, pMax:45.0048,  rcLoad:16, psuLoad:4},
+ {id:'LC5PO',     type:'module', env:'outdoor', name:'LC5PO',     pitch:5,     w:320,h:160, pxW:64, pxH:32, pMax:45.0048,  rcLoad:32, psuLoad:4},
+ {id:'LC6PO',     type:'module', env:'outdoor', name:'LC6PO',     pitch:6,     w:192,h:192, pxW:32, pxH:32, pMax:32.99328, rcLoad:64, psuLoad:5},
+ {id:'LC6P.67PO', type:'module', env:'outdoor', name:'LC6P.67PO', pitch:6.67,  w:320,h:160, pxW:48, pxH:24, pMax:45.0048,  rcLoad:48, psuLoad:4},
+ {id:'LC8PO',     type:'module', env:'outdoor', name:'LC8PO',     pitch:8,     w:320,h:160, pxW:40, pxH:20, pMax:45.0048,  rcLoad:48, psuLoad:4},
+ {id:'LC10PO',    type:'module', env:'outdoor', name:'LC10PO',    pitch:10,    w:320,h:160, pxW:32, pxH:16, pMax:33.024,   rcLoad:48, psuLoad:4},
+];
+
+/* ---------------- CONTROLLER DATABASES ---------------- */
+const NOVA = [
+ {name:'NovaStar TB1',      px:650000,  ports:1,  maxW:1920, maxH:1080, vin:'Internal player', img:'nova-img/tb1.png'},
+ {name:'NovaStar TB30',     px:650000,  ports:1,  maxW:1920, maxH:1080, vin:'Internal player', img:'nova-img/tb30.png'},
+ {name:'NovaStar TB2',      px:1300000, ports:2,  maxW:1920, maxH:1080, vin:'Internal player', img:'nova-img/tb2.png'},
+ {name:'NovaStar MCTRL300', px:1300000, ports:2,  maxW:1920, maxH:1200, vin:'DVI',             img:'nova-img/mctrl300.png'},
+ {name:'NovaStar MCTRL600', px:2300000, ports:4,  maxW:2048, maxH:1152, vin:'DVI, HDMI',       img:'nova-img/mctrl600.png'},
+ {name:'NovaStar MCTRL660', px:2300000, ports:4,  maxW:3840, maxH:1080, vin:'DVI, HDMI',       img:'nova-img/mtcrl660.png'},
+ {name:'NovaStar VX4S-N',   px:2300000, ports:4,  maxW:3840, maxH:1920, vin:'HDMI, DVI, VGA, CVBS', img:'nova-img/vx4s-n.png'},
+ {name:'NovaStar VX6s',     px:3900000, ports:6,  maxW:4096, maxH:1920, vin:'HDMI, DVI, SDI',  img:'nova-img/vx6s.png'},
+ {name:'NovaStar VX1000',   px:6500000, ports:10, maxW:10240,maxH:8192, vin:'HDMI, DVI, SDI',  img:'nova-img/vx1000.png'},
+ {name:'NovaStar MCTRL4K',  px:8800000, ports:16, maxW:4096, maxH:2160, vin:'DP1.2, HDMI2.0, DVI×2', img:'nova-img/mctrl4k.png'},
+];
+const COLORLIGHT = [
+ {name:'Colorlight A35',  px:650000,   ports:1,  maxW:4096, maxH:3840, vin:'—',        img:'cl-img/a35.png'},
+ {name:'Colorlight A40',  px:650000,   ports:1,  maxW:4096, maxH:3840, vin:'HDMI 1.4', img:'cl-img/a40.png'},
+ {name:'Colorlight A60',  px:1310000,  ports:2,  maxW:4096, maxH:2560, vin:'HDMI',     img:'cl-img/a60.png'},
+ {name:'Colorlight A100', px:1310000,  ports:2,  maxW:4096, maxH:2560, vin:'HDMI',     img:'cl-img/a100.png'},
+ {name:'Colorlight X2S',  px:1310000,  ports:2,  maxW:4096, maxH:2560, vin:'HDMI, DVI×2', img:'cl-img/x2s.png'},
+ {name:'Colorlight X2M',  px:1310000,  ports:2,  maxW:3840, maxH:2000, vin:'HDMI×2, DVI, VGA, CVBS', img:'cl-img/x2m.png'},
+ {name:'Colorlight A200', px:2300000,  ports:4,  maxW:4096, maxH:2560, vin:'HDMI',     img:'cl-img/a200.png'},
+ {name:'Colorlight X4S',  px:2620000,  ports:4,  maxW:4096, maxH:2560, vin:'HDMI, DVI×2', img:'cl-img/x4s.png'},
+ {name:'Colorlight X4E',  px:2620000,  ports:4,  maxW:4096, maxH:4096, vin:'SDI×2, DP, HDMI, DVI', img:'cl-img/x4e.png'},
+ {name:'Colorlight X4M',  px:2620000,  ports:4,  maxW:3840, maxH:2000, vin:'HDMI×2, DVI, VGA, CVBS', img:'cl-img/x4m.png'},
+ {name:'Colorlight AX06', px:3930000,  ports:6,  maxW:7680, maxH:4320, vin:'HDMI 2.0×2', img:'cl-img/ax06.png'},
+ {name:'Colorlight X6',   px:3930000,  ports:6,  maxW:8192, maxH:4096, vin:'HDMI, DVI×2, SDI', img:'cl-img/x6.png'},
+ {name:'Colorlight A500', px:4140000,  ports:8,  maxW:7680, maxH:4320, vin:'HDMI 2.0×3', img:'cl-img/a500.png'},
+ {name:'Colorlight AX08', px:4140000,  ports:8,  maxW:7680, maxH:4320, vin:'HDMI 2.0×2', img:'cl-img/ax08.png'},
+ {name:'Colorlight X7',   px:5240000,  ports:8,  maxW:8192, maxH:4096, vin:'HDMI, DVI×2, SDI', img:'cl-img/x7.png'},
+ {name:'Colorlight X8E',  px:5240000,  ports:8,  maxW:16384,maxH:8192, vin:'DP1.2, HDMI 2.0', img:'cl-img/x8e.png'},
+ {name:'Colorlight X8M',  px:5240000,  ports:8,  maxW:16384,maxH:8192, vin:'DP1.2, HDMI 2.0', img:'cl-img/x8m.png'},
+ {name:'Colorlight VX10', px:6550000,  ports:10, maxW:16384,maxH:8192, vin:'HDMI 2.0', img:'cl-img/vx10.png'},
+ {name:'Colorlight X12',  px:7860000,  ports:12, maxW:8192, maxH:4096, vin:'HDMI×3, DVI', img:'cl-img/x12.png'},
+ {name:'Colorlight X12M', px:7860000,  ports:12, maxW:16384,maxH:8192, vin:'DP1.2, HDMI 2.0', img:'cl-img/x12m.png'},
+ {name:'Colorlight X16E', px:10490000, ports:16, maxW:16384,maxH:8192, vin:'DP1.2, HDMI 2.0', img:'cl-img/x16e.png'},
+ {name:'Colorlight X20',  px:13110000, ports:20, maxW:16384,maxH:8192, vin:'DP1.2, HDMI 2.0', img:'cl-img/x20.png'},
+ {name:'Colorlight X20M', px:13110000, ports:20, maxW:16384,maxH:8192, vin:'DP1.2, HDMI 2.0', img:'cl-img/x20m.png'},
+ {name:'Colorlight VX20', px:13100000, ports:20, maxW:16384,maxH:8192, vin:'HDMI 2.0×2, DP×2, SDI×2', img:'cl-img/vx20.png'},
+ {name:'Colorlight X26M', px:17040000, ports:26, maxW:16384,maxH:8192, vin:'DP1.2, HDMI 2.0', img:'cl-img/x26m.png'},
+ {name:'Colorlight X40M', px:26210000, ports:40, maxW:16384,maxH:8192, vin:'DP1.2, HDMI 2.0', img:'cl-img/x40m.png'},
+];
+const GROUP_COLORS = ['#2563EB','#0F8A5F','#D85A30','#7F77DD','#D4537E','#BA7517'];
+const GROUP_RGB = [[37,99,235],[15,138,95],[216,90,48],[127,119,221],[212,83,126],[186,117,23]];
+const TO_MM = {m:1000, cm:10, mm:1, ft:304.8, in:25.4};
+
+/* ---------------- state & navigation ---------------- */
+let curType='fixed', R=null, planView='data';
+function go(v){
+  document.querySelectorAll('.view').forEach(s=>s.classList.remove('active'));
+  document.getElementById('view-'+v).classList.add('active');
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('#typeSeg button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('#typeSeg button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on'); curType=b.dataset.t; fillModels();
+  });
+});
+document.getElementById('env').addEventListener('change',fillModels);
+document.getElementById('model').addEventListener('change',showSpec);
+document.getElementById('orient').addEventListener('change',onOrientChange);
+document.getElementById('mount').addEventListener('change',e=>{
+  document.getElementById('mountManual').style.display = e.target.value==='manual'?'block':'none';
+});
+
+function fillModels(){
+  const env=document.getElementById('env').value;
+  const sel=document.getElementById('model'); sel.innerHTML='';
+  MODELS.filter(m=>m.type===curType && m.env===env).forEach(m=>{
+    const o=document.createElement('option'); o.value=m.id; o.textContent=m.name; sel.appendChild(o);
+  });
+  document.getElementById('modelLabel').textContent = curType==='module' ? 'Module model' : 'Cabinet model';
+  document.getElementById('mountField').style.display = curType==='fixed' ? 'block' : 'none';
+  showSpec();
+}
+function getModel(){ return MODELS.find(m=>m.id===document.getElementById('model').value); }
+function showSpec(){
+  const m=getModel(); if(!m){document.getElementById('modelSpec').textContent='';return;}
+  const unit = m.type==='module'?'module':'cabinet';
+  let s=`Pitch <b>P${m.pitch}</b> · ${unit} <b>${m.w}×${m.h} mm</b> · <b>${m.pxW}×${m.pxH} px</b> · <b>${m.pMax} W</b>${m.pAvg?` max / ${m.pAvg} W avg`:' per module'}`;
+  if(m.nits) s+=` · <b>${fmt(m.nits)}</b> nits`;
+  if(m.rcLoad) s+=`<br>${m.rcLoad} modules / RCV card · ${m.psuLoad} modules / PSU`;
+  document.getElementById('modelSpec').innerHTML=s;
+  /* orientation only matters for non-square products */
+  const sq = m.w===m.h;
+  const of_=document.getElementById('orientField');
+  of_.style.display = sq?'none':'block';
+  if(!sq){
+    const o=document.getElementById('orient');
+    document.getElementById('orientHint').textContent = o.value==='l' ? `— ${m.h} × ${m.w} mm` : `— ${m.w} × ${m.h} mm`;
+  }
+}
+function onOrientChange(){ showSpec(); }
+function mountText(){
+  const v=document.getElementById('mount').value;
+  if(v!=='manual') return v;
+  return document.getElementById('mountManual').value.trim()||'Custom';
+}
+
+/* accessory quantities for module builds — logic taken from the LED_solution_SAAS
+   module script (script-modules.js) so results match the existing workflow */
+const RECOMMEND = v => Math.ceil(v * 1.1);          /* actual + 10% spare */
+const PORT_PX   = 650000;                            /* sending-card port capacity */
+function moduleAccessories(m,pcs,totalPx,brand){
+  const rc   = Math.ceil(pcs / m.rcLoad);            /* receiving cards */
+  const psu  = Math.ceil(pcs / m.psuLoad);           /* power supplies */
+  const power= pcs * m.pMax;
+  const mainPower  = Math.ceil((power / 0.85) / 3000);
+  const mainSignal = totalPx > 650000 ? Math.ceil(totalPx / 600000) : 1;
+  const rcPart = brand==='nova' ? 'DH7512-S' : 'CL-5A-75E';
+  return {
+    rc, psu, power, mainPower, mainSignal,
+    rows:[
+      ['Receiving Card',                rc,         rcPart],
+      ['Power Supply',                  psu,        'LAMP-4.2V Power Supply'],
+      ['Receiving Card DC Cable',       rc,         'Lamp-Signal cable (1.3 m between RC)'],
+      ['Power Supply Crossing Cable',   psu,        'Lamp-AC Cable (1.3 m between PSU)'],
+      ['Receiving Card Crossing Cable', rc,         'Lamp-DC Cable (0.45 m for RC)'],
+      ['Main Power Input Cable',        mainPower,  'Lamp-Main power cable — 20 m'],
+      ['Main Signal Input Cable',       mainSignal, 'Lamp-Main signal cable — 20 m'],
+    ]
+  };
+}
+/* how many RCV cards a single controller port can drive, for a given modules/card load */
+function rcvPerPort(m,load){
+  const pxPerCard=(m.pxW*m.pxH)*load;
+  return pxPerCard>0 ? Math.floor(PORT_PX/pxPerCard) : 0;
+}
+
+/* ports needed under a given chain mode — complete-line mode can need more
+   than serpentine because groups never span two lines */
+function portsNeeded(mode,prio,cap,COLS,ROWS){
+  const total=COLS*ROWS;
+  if(mode==='serp') return Math.ceil(total/cap);
+  const lineLen = prio==='v'?ROWS:COLS;
+  const lines = prio==='v'?COLS:ROWS;
+  if(lineLen>cap) return lines*Math.ceil(lineLen/cap);
+  return Math.ceil(lines/Math.floor(cap/lineLen));
+}
+
+/* ---------------- core calculation ---------------- */
+function calc(){
+  const m0=getModel(); const err=document.getElementById('errBox');
+  err.style.display='none';
+  /* orientation: landscape rotates the cabinet/module 90° */
+  const rot = document.getElementById('orient').value==='l';
+  const m = rot ? Object.assign({},m0,{w:m0.h,h:m0.w,pxW:m0.pxH,pxH:m0.pxW,rotated:true}) : m0;
+  const f=TO_MM[document.getElementById('unit').value];
+  const wwMM=(parseFloat(document.getElementById('ww').value)||0)*f;
+  const whMM=(parseFloat(document.getElementById('wh').value)||0)*f;
+  const gapX=Math.max(0,parseFloat(document.getElementById('gapX').value)||0);
+  const gapY=Math.max(0,parseFloat(document.getElementById('gapY').value)||0);
+  const usableW=wwMM-2*gapX, usableH=whMM-2*gapY;
+  if(usableW<=0||usableH<=0){
+    err.textContent='Gaps leave no usable wall area. Reduce the side or top/bottom gap.';
+    err.style.display='block'; return;
+  }
+  const maxC=Math.floor(usableW/m.w+1e-9), maxR=Math.floor(usableH/m.h+1e-9);
+  if(maxC<1||maxR<1){
+    err.textContent=`Usable area is smaller than one ${m.type==='module'?'module':'cabinet'} (${m.w}×${m.h} mm). Increase wall size, reduce gaps, or pick a smaller product.`;
+    err.style.display='block'; return;
+  }
+  /* fit priority: maximum coverage, or closest to a target aspect ratio */
+  const pri=document.getElementById('fitPri').value;
+  let cols=maxC, rows=maxR;
+  if(pri!=='cov'){
+    const target = pri==='16:9' ? 16/9 : 4/3;
+    let best=null;
+    for(let c=1;c<=maxC;c++) for(let r=1;r<=maxR;r++){
+      const sw=c*m.w, sh=r*m.h;
+      const cov=(sw*sh)/(usableW*usableH);
+      const dev=Math.abs((sw/sh)-target)/target;
+      const score=cov*100 - dev*140;   /* coverage matters, aspect deviation penalised harder */
+      if(!best||score>best.score) best={c,r,score};
+    }
+    cols=best.c; rows=best.r;
+  }
+  const total=cols*rows;
+  const sw=cols*m.w/1000, sh=rows*m.h/1000;
+  /* alignment inside the usable area */
+  const freeW=usableW-cols*m.w, freeH=usableH-rows*m.h;
+  const al=document.getElementById('align').value;
+  let mL,mR,mT,mB;
+  if(al==='left'){ mL=gapX; mR=gapX+freeW; } else if(al==='right'){ mR=gapX; mL=gapX+freeW; }
+  else { mL=gapX+freeW/2; mR=gapX+freeW/2; }
+  if(al==='top'){ mT=gapY; mB=gapY+freeH; } else if(al==='bottom'){ mB=gapY; mT=gapY+freeH; }
+  else { mT=gapY+freeH/2; mB=gapY+freeH/2; }
+  const pxW=cols*m.pxW, pxH=rows*m.pxH, totalPx=pxW*pxH;
+  const portPx=parseInt(document.getElementById('portPx').value)||650000;
+  const perPort=Math.max(1,Math.floor(portPx/(m.pxW*m.pxH)));
+  const brkA=parseFloat(document.getElementById('brkA').value)||16;
+  const volt=parseFloat(document.getElementById('volt').value)||220;
+  const loadF=parseFloat(document.getElementById('loadF').value)||0.8;
+  const chainW=brkA*volt*loadF;
+  const perChainBrk=Math.max(1,Math.floor(chainW/m.pMax));
+  const chainMaxIn=parseInt(document.getElementById('chainMax').value);
+  const hasManual=!isNaN(chainMaxIn)&&chainMaxIn>0;
+  const perChain = hasManual ? Math.min(perChainBrk, chainMaxIn) : perChainBrk;
+  const chainLimitedBy = hasManual && chainMaxIn<=perChainBrk ? 'cable' : 'breaker';
+
+  R={m,ww:wwMM/1000,wh:whMM/1000,cols,rows,total,sw,sh,pxW,pxH,totalPx,perPort,perChain,chainW,
+     perChainBrk, chainLimitedBy, brkA,
+     pMaxT:total*m.pMax, pAvgT:m.pAvg?total*m.pAvg:null, kgT:m.kg?total*m.kg:null,
+     mL,mR,mT,mB, gapX,gapY, align:al, fitPri:pri,
+     aspect:pxW/pxH, current:(total*m.pMax)/volt,
+     marW:Math.round(freeW), marH:Math.round(freeH),
+     mount: m.type==='fixed'? mountText():null};
+
+  const mode=document.getElementById('cmode').value;
+  const prio=document.getElementById('prio').value;
+  const minPorts=portsNeeded(mode,prio,perPort,cols,rows);
+  R.minPorts=minPorts;
+  R.serpPorts=Math.ceil(total/perPort);
+  pickController();
+
+  if(m.type==='module'){
+    R.acc = moduleAccessories(m, total, totalPx, document.getElementById('ctlBrand').value);
+    R.rcv = R.acc.rc;
+    R.psu = R.acc.psu;
+    /* per-port RCV support at the two common wiring loads, plus this module's own rcLoad */
+    R.rcvScenarios = [...new Set([4,6,m.rcLoad])].sort((a,b)=>a-b)
+      .map(load=>({load, cards:rcvPerPort(m,load)}));
+  }
+  renderResults(); renderPlan();
+  document.getElementById('resEmpty').style.display='none';
+  document.getElementById('resWrap').style.display='block';
+}
+
+function fmt(n){return n.toLocaleString('en-US');}
+function renderResults(){
+  const u = R.m.type==='module'?'modules':'cabinets';
+  let h='';
+  h+=met('Layout', `${R.cols} × ${R.rows}`, `${fmt(R.total)} ${u} total`);
+  h+=met('Screen size', `${R.sw.toFixed(2)} × ${R.sh.toFixed(2)} m`, `${(R.sw*R.sh).toFixed(2)} m² active area`);
+  h+=met('Screen resolution', `${fmt(R.pxW)} × ${fmt(R.pxH)}`, `${(R.totalPx/1e6).toFixed(2)} MP total`);
+  h+=met(R.m.type==='module'?'Module resolution':'Cabinet resolution', `${R.m.pxW} × ${R.m.pxH} px`, `${R.m.w} × ${R.m.h} mm · P${R.m.pitch}`);
+  h+=met('Free margin', `${R.marW} / ${R.marH} mm`, 'width / height remaining');
+  h+=met('Aspect ratio', `${R.aspect.toFixed(2)}:1`, R.fitPri==='cov'?'max coverage fit':`fitted to ${R.fitPri}`);
+  h+=met('Design current', `${R.current.toFixed(1)} A`, `at max load, ${document.getElementById('volt').value} V`);
+  h+=met('Power max', `${fmt(Math.round(R.pMaxT))} W`, R.m.pAvg?`avg ≈ ${fmt(Math.round(R.pAvgT))} W`:`${R.m.pMax} W per module`);
+  h+=met('Power chain', `${R.perChain} ${u}`, R.chainLimitedBy==='cable'?'limited by cable rating':`limited by ${R.brkA}A breaker`);
+  if(R.kgT) h+=met('Total weight', `${Math.round(R.kgT)} kg`, `${R.m.kg} kg per unit`);
+  if(R.m.refresh) h+=met('Refresh rate', `${fmt(R.m.refresh)} Hz`, R.m.ip?`${R.m.ip} protection`:'high refresh');
+  if(R.m.nits) h+=met('Brightness', `${fmt(R.m.nits)} nits`, R.m.env==='outdoor'?'outdoor rated':'indoor rated');
+  if(R.m.type==='module'){
+    h+=met('Receiving cards', `${R.rcv}`, `${R.m.rcLoad} modules per card`);
+    h+=met('Power supplies', `${R.psu}`, `${R.m.psuLoad} modules per PSU`);
+    h+=met('RCV cards per port', `${rcvPerPort(R.m,R.m.rcLoad)}`, `at ${R.m.rcLoad} modules/card · ${fmt(PORT_PX)} px/port`);
+  }
+  document.getElementById('metrics').innerHTML=h;
+  document.getElementById('marginGrid').innerHTML =
+    [['Left',R.mL],['Right',R.mR],['Top',R.mT],['Bottom',R.mB]]
+    .map(x=>`<div><div class="k">${x[0]} margin</div><div class="v">${Math.round(x[1])} mm</div></div>`).join('');
+  drawWall();
+  renderBOQ();
+
+  const w=document.getElementById('ctrlWrap'); let ch='';
+  if(R.ctrl){
+    ch+=ctrlCard(R.ctrl,'RECOMMENDED · '+R.brandName.toUpperCase(),false);
+    if(R.ctrlAlt) ch+=ctrlCard(R.ctrlAlt,'ALTERNATIVE OPTION',true);
+  } else {
+    ch+=`<div class="ctrl-card"><div><div class="k">CONTROLLER · ${R.brandName.toUpperCase()}</div>
+    <div class="v">Multiple units / cascade required</div>
+    <div class="s">${(R.totalPx/1e6).toFixed(2)} MP or ${R.minPorts} ports exceeds a single ${R.brandName} unit in the database — split the wall, cascade, or switch brand.</div></div></div>`;
+  }
+  w.innerHTML=ch;
+}
+function ctrlCard(c,label,alt){
+  const u=R.m.type==='module'?'modules':'cabinets';
+  return `<div class="ctrl-card${alt?' alt':''}"><img src="${c.img}" alt="${c.name}" onerror="this.style.display='none'">
+  <div><div class="k">${label}</div><div class="v">${c.name}</div>
+  <div class="s">${fmt(c.px)} px · ${c.ports} ports · max ${fmt(c.maxW)}×${fmt(c.maxH)} · in: ${c.vin}<br>${R.perPort} ${u}/port · needs ${R.minPorts} port(s)</div></div></div>`;
+}
+function met(k,v,s){return `<div class="metric"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;}
+
+/* ---------------- cabling planner ---------------- */
+function setPlanView(v){
+  planView=v;
+  document.getElementById('tgData').className = v==='data'?'on':'';
+  document.getElementById('tgPwr').className = v==='pwr'?'on pwr':'';
+  renderPlan();
+}
+function buildOrder(entry,prio,COLS,ROWS,serpentine){
+  const order=[]; const L=entry.includes('l'), B=entry.includes('b');
+  if(prio==='v'){
+    for(let i=0;i<COLS;i++){const c=L?i:COLS-1-i;
+      const rs=[...Array(ROWS).keys()];
+      /* serpentine: alternate direction each column. unidirectional: every column same way */
+      const up = serpentine ? ((i%2===0)?B:!B) : B;
+      if(up) rs.reverse();
+      rs.forEach(r=>order.push([c,r]));}
+  } else {
+    for(let i=0;i<ROWS;i++){const r=B?ROWS-1-i:i;
+      const cs=[...Array(COLS).keys()];
+      const right = serpentine ? ((i%2===0)?L:!L) : L;
+      if(!right) cs.reverse();
+      cs.forEach(c=>order.push([c,r]));}
+  }
+  return order;
+}
+function groupOf(i,mode,prio,cap,COLS,ROWS){
+  if(mode==='serp') return Math.floor(i/cap);
+  const lineLen = prio==='v'?ROWS:COLS;
+  const lineIdx = Math.floor(i/lineLen);
+  const posInLine = i%lineLen;
+  if(lineLen>cap){
+    /* line longer than capacity: split each line into ceil(lineLen/cap) segments.
+       Groups never span two lines, so the port break always lands inside one line. */
+    const segsPerLine=Math.ceil(lineLen/cap);
+    return lineIdx*segsPerLine + Math.floor(posInLine/cap);
+  }
+  const lpg=Math.floor(cap/lineLen);
+  return Math.floor(lineIdx/lpg);
+}
+function planParams(){
+  return {mode:document.getElementById('cmode').value,
+          entry:document.getElementById('entry').value,
+          prio:document.getElementById('prio').value,
+          cap: planView==='data'? R.perPort : R.perChain};
+}
+function renderPlan(){
+  if(!R) return;
+  const {mode,entry,prio,cap}=planParams();
+  const COLS=R.cols, ROWS=R.rows;
+  /* cable path is ALWAYS serpentine — the physical run snakes up, across, down,
+     across, up. Port grouping (below) only decides where the port break falls. */
+  const order=buildOrder(entry,prio,COLS,ROWS,true);
+  const CW=44,CH=Math.max(16,Math.min(88,44*(R.m.h/R.m.w))),G=4;
+  const W=COLS*(CW+G)+G+20, H=ROWS*(CH+G)+G+20;
+  const svg=document.getElementById('planSvg');
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const cell=(c,r)=>[10+G+c*(CW+G), 10+G+r*(CH+G)];
+  const showNum = order.length<=600;
+  let s='';
+  const lineLen = prio==='v'?ROWS:COLS;
+  order.forEach((cr,i)=>{
+    const g=groupOf(i,mode,prio,cap,COLS,ROWS), col=GROUP_COLORS[g%6];
+    const [x,y]=cell(cr[0],cr[1]);
+    s+=`<rect x="${x}" y="${y}" width="${CW}" height="${CH}" rx="4" fill="${col}" opacity="0.16" stroke="${col}"/>`;
+    if(showNum) s+=`<text x="${x+CW/2}" y="${y+CH/2+4}" text-anchor="middle" font-size="11" font-family="Inter" fill="${col}">${i+1}</text>`;
+  });
+  for(let i=0;i<order.length-1;i++){
+    const g=groupOf(i,mode,prio,cap,COLS,ROWS);
+    if(groupOf(i+1,mode,prio,cap,COLS,ROWS)!==g) continue;
+    const col=GROUP_COLORS[g%6];
+    const [ax0,ay0]=cell(order[i][0],order[i][1]), [bx0,by0]=cell(order[i+1][0],order[i+1][1]);
+    const ax=ax0+CW/2, ay=ay0+CH/2, bx=bx0+CW/2, by=by0+CH/2;
+    const mx=(ax+bx)/2,my=(ay+by)/2, ang=Math.atan2(by-ay,bx-ax)*180/Math.PI;
+    s+=`<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="${col}" stroke-width="2"/>`;
+    s+=`<polygon points="0,-3.5 6,0 0,3.5" fill="${col}" transform="translate(${mx},${my}) rotate(${ang})"/>`;
+  }
+  const [fx,fy]=cell(order[0][0],order[0][1]);
+  s+=`<circle cx="${fx+CW/2}" cy="${fy+CH/2}" r="${Math.min(CW,CH)/2-3}" fill="none" stroke="${GROUP_COLORS[0]}" stroke-width="2"/>`;
+  svg.innerHTML=s;
+
+  const counts={};
+  order.forEach((_,i)=>{const g=groupOf(i,mode,prio,cap,COLS,ROWS); counts[g]=(counts[g]||0)+1;});
+  const groups=Object.keys(counts).length;
+  const gName = planView==='data'?'Port':'Circuit';
+  document.getElementById('planLegend').innerHTML =
+    Object.keys(counts).map(g=>`<span><span class="sw" style="background:${GROUP_COLORS[g%6]}"></span>${gName} ${+g+1} · ${counts[g]}/${cap}</span>`).join('');
+  const note=document.getElementById('planNote');
+  const startTxt = prio==='v'
+    ? (entry.includes('b')?'starts bottom, first line runs up':'starts top, first line runs down')
+    : (entry.includes('l')?'starts left, first line runs right':'starts right, first line runs left');
+  const lineWord = prio==='v'?'column':'row';
+  note.style.display='block';
+  let txt=`Cable snakes through the wall — ${startTxt}, then steps across and reverses each ${lineWord}. No long return runs.`;
+  if(mode==='col'){
+    const lpg=Math.floor(cap/lineLen);
+    if(lineLen>cap){
+      const segs=Math.ceil(lineLen/cap);
+      const parts=[]; let rem=lineLen;
+      for(let k=0;k<segs;k++){parts.push(Math.min(cap,rem)); rem-=cap;}
+      txt+=` ${gName} breaks are held inside a single ${lineWord}: each ${lineWord} of ${lineLen} splits ${parts.join(' + ')}. Total ${groups} ${gName.toLowerCase()}s.`;
+    } else {
+      txt+=` ${gName} breaks fall only on ${lineWord} boundaries — ${lpg} full ${lineWord}(s) per ${gName.toLowerCase()} (${lpg*lineLen}/${cap} used). Total ${groups} ${gName.toLowerCase()}s.`;
+    }
+  } else {
+    txt+=` Each ${gName.toLowerCase()} fills to ${cap} before the next begins, so a break can land mid-${lineWord}. Total ${groups} ${gName.toLowerCase()}s — fewest possible.`;
+  }
+  if(planView==='pwr'){
+    txt += R.chainLimitedBy==='cable'
+      ? ` Chain capped at ${cap} by cable/connector rating (breaker alone would allow ${R.perChainBrk}).`
+      : ` Chain capped at ${cap} by the ${R.brkA}A breaker (${Math.round(R.chainW)} W ÷ ${R.m.pMax} W per unit).`;
+  }
+  note.innerHTML=txt;
+  R.plan={mode,entry,prio};
+  if(planView==='data'){
+    R.minPorts=portsNeeded(mode,prio,R.perPort,COLS,ROWS);
+    pickController();
+    renderResults();
+  }
+}
+
+function pickController(){
+  const DB = document.getElementById('ctlBrand').value==='nova'? NOVA : COLORLIGHT;
+  const fit = DB.filter(c=>c.px>=R.totalPx && c.ports>=R.minPorts && c.maxW>=R.pxW && c.maxH>=R.pxH)
+                .sort((a,b)=>a.px-b.px || a.ports-b.ports);
+  R.ctrl=fit[0]||null; R.ctrlAlt=fit[1]||null;
+  R.brandName = document.getElementById('ctlBrand').value==='nova'?'Novastar':'Colorlight';
+}
+
+/* ---------------- wall preview canvas ---------------- */
+function drawWall(){
+  if(!R) return;
+  const cv=document.getElementById('wallCv'), x=cv.getContext('2d');
+  const W=cv.width, H=cv.height, pad=64;
+  x.clearRect(0,0,W,H);
+  const wwm=R.ww, whm=R.wh;
+  const s=Math.min((W-pad*2)/wwm, (H-pad*2)/whm);
+  const wallW=wwm*s, wallH=whm*s;
+  const wx=(W-wallW)/2, wy=(H-wallH)/2;
+
+  /* wall opening */
+  x.fillStyle='#F6F8F7'; x.fillRect(wx,wy,wallW,wallH);
+  x.strokeStyle='#C0463A'; x.setLineDash([8,5]); x.lineWidth=2;
+  x.strokeRect(wx,wy,wallW,wallH); x.setLineDash([]);
+
+  /* screen */
+  const sx=wx+(R.mL/1000)*s, sy=wy+(R.mT/1000)*s;
+  const scW=R.sw*s, scH=R.sh*s;
+  x.fillStyle='#E3F1F2'; x.fillRect(sx,sy,scW,scH);
+  x.strokeStyle='#0E7C86'; x.lineWidth=2; x.strokeRect(sx,sy,scW,scH);
+
+  /* cabinet grid */
+  const cw=(R.m.w/1000)*s, chh=(R.m.h/1000)*s;
+  x.strokeStyle='#8FBFC3'; x.lineWidth=0.6;
+  x.font='9px Inter'; x.fillStyle='#0A5A62'; x.textAlign='left';
+  const nums=document.getElementById('showNums').checked && cw>22 && chh>14;
+  for(let c=0;c<R.cols;c++) for(let r=0;r<R.rows;r++){
+    const px=sx+c*cw, py=sy+r*chh;
+    x.strokeRect(px,py,cw,chh);
+    if(nums) x.fillText(`${c+1},${r+1}`, px+3, py+11);
+  }
+
+  /* dimension labels */
+  x.fillStyle='#0E1B2A'; x.font='600 13px Inter'; x.textAlign='center';
+  x.fillText(`${wwm.toFixed(2)} m wall`, W/2, wy-32);
+  x.fillStyle='#0A5A62';
+  x.fillText(`${R.sw.toFixed(2)} m screen`, sx+scW/2, sy-10);
+  x.save(); x.translate(wx-30, H/2); x.rotate(-Math.PI/2);
+  x.fillStyle='#0E1B2A'; x.fillText(`${whm.toFixed(2)} m wall`, 0, 0); x.restore();
+
+  /* margin callouts */
+  x.font='11px Inter'; x.fillStyle='#7A8794';
+  x.textAlign='center';
+  x.fillText(`top ${Math.round(R.mT)} mm`, sx+scW/2, wy+((R.mT/1000)*s)/2+4);
+  x.fillText(`bottom ${Math.round(R.mB)} mm`, sx+scW/2, sy+scH+((R.mB/1000)*s)/2+4);
+  x.textAlign='left';  x.fillText(`${Math.round(R.mL)}`, wx+4, wy+wallH/2);
+  x.textAlign='right'; x.fillText(`${Math.round(R.mR)}`, wx+wallW-4, wy+wallH/2);
+  x.textAlign='left';
+}
+
+/* ---------------- bill of quantities ---------------- */
+function boqRows(){
+  const u=R.m.type==='module'?'modules':'cabinets';
+  const rows=[
+    [R.m.name+(R.m.rotated?' (landscape)':''), `${fmt(R.total)} ${u}`],
+  ];
+  if(R.ctrl) rows.push([R.ctrl.name+' controller','1 unit']);
+  if(R.m.type!=='module'){
+    rows.push(['Cat6 data runs', `${R.minPorts} run(s)`]);
+    rows.push(['Power circuits', `${Math.ceil(R.total/R.perChain)} × ${R.brkA}A (max ${R.perChain} ${u}/chain)`]);
+  }
+  rows.push(['Screen structure', `${R.sw.toFixed(2)} × ${R.sh.toFixed(2)} m`]);
+  if(R.mount) rows.push(['Mounting', R.mount]);
+  if(R.kgT) rows.push(['Total load on structure', `${Math.round(R.kgT)} kg`]);
+  rows.push(['Peak electrical load', `${fmt(Math.round(R.pMaxT))} W  ·  ${R.current.toFixed(1)} A`]);
+  return rows;
+}
+function renderBOQ(){
+  let h = boqRows().map(r=>`<div class="boq-row"><span>${r[0]}</span><strong>${r[1]}</strong></div>`).join('');
+  if(R.m.type==='module'){
+    h += `<table class="acc-tbl"><thead><tr><th>Item</th><th>Actual</th><th>Recommended</th><th>Part number</th></tr></thead><tbody>`
+       + R.acc.rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td><strong>${RECOMMEND(r[1])}</strong></td><td class="pn">${r[2]}</td></tr>`).join('')
+       + `</tbody></table>`
+       + `<p class="acc-note">Recommended = actual + 10% spare. Main power cable = (total power ÷ 0.85) ÷ 3000 W. Main signal cable = total pixels ÷ 600,000.</p>`;
+  }
+  document.getElementById('boq').innerHTML = h;
+}
+async function copyBOQ(){
+  if(!R) return;
+  const pn=document.getElementById('pname').value||'LED wall design';
+  let txt=`${pn}\n${'-'.repeat(pn.length)}\n`+boqRows().map(r=>`${r[0]}: ${r[1]}`).join('\n');
+  if(R.m.type==='module'){
+    txt+=`\n\nACCESSORIES (actual / recommended / part no.)\n`
+      + R.acc.rows.map(r=>`${r[0]}: ${r[1]} / ${RECOMMEND(r[1])} / ${r[2]}`).join('\n');
+  }
+  txt+=`\n\nGenerated by smartavtool.com`;
+  try{ await navigator.clipboard.writeText(txt); toast('BOQ copied to clipboard.'); }
+  catch{ toast('Clipboard not available in this browser.'); }
+}
+
+/* ---------------- save / load project ---------------- */
+const SAVE_FIELDS=['env','ctlBrand','model','orient','mount','mountManual','ww','wh','unit','pname','cname',
+                   'fitPri','align','gapX','gapY','portPx','brkA','volt','loadF','chainMax','cmode','entry','prio'];
+function saveProject(){
+  const d={type:curType};
+  SAVE_FIELDS.forEach(id=>{const e=document.getElementById(id); if(e) d[id]=e.value;});
+  try{ localStorage.setItem('smartav_led', JSON.stringify(d)); toast('Project saved in this browser.'); }
+  catch{ toast('Could not save — browser storage unavailable.'); }
+}
+function loadProject(){
+  let raw=null;
+  try{ raw=localStorage.getItem('smartav_led'); }catch{}
+  if(!raw) return toast('No saved project found.');
+  const d=JSON.parse(raw);
+  curType=d.type||'fixed';
+  document.querySelectorAll('#typeSeg button').forEach(b=>b.classList.toggle('on', b.dataset.t===curType));
+  const env=document.getElementById('env'); if(d.env) env.value=d.env;
+  fillModels();
+  SAVE_FIELDS.forEach(id=>{const e=document.getElementById(id); if(e&&d[id]!==undefined) e.value=d[id];});
+  document.getElementById('mountManual').style.display = document.getElementById('mount').value==='manual'?'block':'none';
+  showSpec(); calc(); toast('Saved project loaded.');
+}
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2200);
+}
+
+/* ---------------- PDF report ---------------- */
+let logoData=null;
+(function preloadLogo(){
+  const img=new Image();
+  img.onload=()=>{try{
+    const c=document.createElement('canvas'); c.width=img.naturalWidth; c.height=img.naturalHeight;
+    c.getContext('2d').drawImage(img,0,0);
+    logoData={url:c.toDataURL('image/png'), ratio:img.naturalWidth/img.naturalHeight};
+  }catch(e){}};
+  img.src='logo/logo-mark.png';
+})();
+function imgToData(src,cb){
+  const img=new Image();
+  img.onload=()=>{try{
+    const c=document.createElement('canvas'); c.width=img.naturalWidth; c.height=img.naturalHeight;
+    const x=c.getContext('2d'); x.fillStyle='#ffffff'; x.fillRect(0,0,c.width,c.height); x.drawImage(img,0,0);
+    cb({url:c.toDataURL('image/jpeg',0.9), ratio:img.naturalWidth/img.naturalHeight});
+  }catch(e){cb(null);}};
+  img.onerror=()=>cb(null);
+  img.src=src;
+}
+
+function makePDF(){
+  if(!R) return;
+  if(R.ctrl){ imgToData(R.ctrl.img, d=>buildPDF(d)); } else buildPDF(null);
+}
+function buildPDF(ctrlImg){
+  const {jsPDF}=window.jspdf;
+  const doc=new jsPDF({unit:'mm',format:'a4'});
+  const teal=[14,124,134], ink=[14,27,42], mute=[122,135,148];
+  const pname=document.getElementById('pname').value||'LED wall design';
+  const cname=document.getElementById('cname').value||'—';
+  const u = R.m.type==='module'?'modules':'cabinets';
+  const today=new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+
+  doc.setFillColor(...teal); doc.rect(0,0,210,3,'F');
+  if(logoData){ const lw=26; doc.addImage(logoData.url,'PNG',14,8,lw,lw/logoData.ratio); }
+  const tx = logoData? 44:14;
+  doc.setFont('helvetica','bold'); doc.setFontSize(17); doc.setTextColor(...ink);
+  doc.text('SmartAVTool',tx,16);
+  doc.setFontSize(9); doc.setFont('helvetica','normal'); doc.setTextColor(...mute);
+  doc.text('LED Wall Design Report  ·  smartavtool.com',tx,21.5);
+  doc.text(today,196,16,{align:'right'});
+  doc.setDrawColor(216,222,220); doc.line(14,26,196,26);
+
+  doc.setFont('helvetica','bold'); doc.setFontSize(13); doc.setTextColor(...ink);
+  doc.text(pname,14,34);
+  doc.setFont('helvetica','normal'); doc.setFontSize(10); doc.setTextColor(...mute);
+  doc.text('Client: '+cname,14,40);
+
+  const rows=[
+   ['Product', R.m.name+'  ·  P'+R.m.pitch+'  ·  '+R.m.env+'  ·  '+R.m.type],
+   [(R.m.type==='module'?'Module':'Cabinet')+' size', R.m.w+' × '+R.m.h+' mm'],
+   [(R.m.type==='module'?'Module':'Cabinet')+' resolution', R.m.pxW+' × '+R.m.pxH+' px'],
+   ['Wall opening', R.ww.toFixed(2)+' × '+R.wh.toFixed(2)+' m'],
+   ['Layout', R.cols+' columns × '+R.rows+' rows  =  '+fmt(R.total)+' '+u],
+   ['Screen size', R.sw.toFixed(2)+' × '+R.sh.toFixed(2)+' m   ('+(R.sw*R.sh).toFixed(2)+' m²)'],
+   ['Aspect ratio', R.aspect.toFixed(2)+':1'+(R.fitPri!=='cov'?'   (fitted to '+R.fitPri+')':'   (maximum coverage)')],
+   ['Margins', 'L '+Math.round(R.mL)+'  ·  R '+Math.round(R.mR)+'  ·  T '+Math.round(R.mT)+'  ·  B '+Math.round(R.mB)+' mm   ('+R.align+')'],
+   ['Screen resolution', fmt(R.pxW)+' × '+fmt(R.pxH)+' px   ('+(R.totalPx/1e6).toFixed(2)+' MP)'],
+   ['Power consumption', R.m.pAvg
+      ? 'Max '+fmt(Math.round(R.pMaxT))+' W   ·   Avg = '+fmt(Math.round(R.pAvgT))+' W   ·   '+R.current.toFixed(1)+' A peak'
+      : fmt(Math.round(R.pMaxT))+' W   ·   '+R.current.toFixed(1)+' A   ('+R.m.pMax+' W per module)'],
+  ];
+  if(R.m.nits) rows.push(['Brightness', fmt(R.m.nits)+' nits']);
+  if(R.m.refresh) rows.push(['Refresh rate', fmt(R.m.refresh)+' Hz'+(R.m.ip?'   ·   Protection: '+R.m.ip:'')]);
+  if(R.kgT) rows.push(['Total weight', Math.round(R.kgT)+' kg   ('+R.m.kg+' kg per unit)']);
+  if(R.m.rotated) rows.push(['Orientation', 'Landscape — rotated 90° (effective '+R.m.w+' × '+R.m.h+' mm)']);
+  if(R.mount) rows.push(['Mount type', R.mount]);
+  rows.push(['Controller ('+R.brandName+')', R.ctrl? R.ctrl.name+'  ·  '+fmt(R.ctrl.px)+' px  ·  '+R.ctrl.ports+' ports  ·  in: '+R.ctrl.vin : 'Cascade / multiple controllers required']);
+  if(R.ctrlAlt) rows.push(['Alternative controller', R.ctrlAlt.name+'  ·  '+fmt(R.ctrlAlt.px)+' px  ·  '+R.ctrlAlt.ports+' ports']);
+  rows.push(['Cat6 loading', R.perPort+' '+u+' per port  ·  minimum '+R.minPorts+' port(s)']);
+  rows.push(['Power circuits', R.perChain+' '+u+' per chain  —  '+(R.chainLimitedBy==='cable'
+      ? 'limited by cable/connector rating (breaker alone allows '+R.perChainBrk+')'
+      : 'limited by '+R.brkA+'A breaker · '+Math.round(R.chainW)+' W usable')]);
+  if(R.m.type==='module'){
+    rows.push(['Receiving cards', R.rcv+' × RCV  ('+R.m.rcLoad+' modules per card)']);
+    rows.push(['Power supplies', R.psu+' × PSU  ('+R.m.psuLoad+' modules per PSU)']);
+    rows.push(['RCV cards per port', R.rcvScenarios.map(s=>s.cards+' @ '+s.load+' mod/card').join('   ·   ')]);
+  }
+  const mn={col:'Serpentine path · port breaks on line boundary',serp:'Serpentine path · port breaks anywhere (ports filled)'};
+  const en={bl:'Bottom left',tl:'Top left',br:'Bottom right',tr:'Top right'};
+  rows.push(['Chain mode', mn[R.plan.mode]]);
+  rows.push(['Signal entry / priority', en[R.plan.entry]+'  ·  '+(R.plan.prio==='v'?'Vertical (bottom-top)':'Horizontal (left-right)')]);
+
+  let y=48;
+  rows.forEach((r,i)=>{
+    if(i%2===0){doc.setFillColor(245,247,246); doc.rect(14,y-4.4,182,7.2,'F');}
+    doc.setFont('helvetica','bold'); doc.setFontSize(8.5); doc.setTextColor(...mute);
+    doc.text(r[0].toUpperCase(),17,y);
+    doc.setFont('helvetica','normal'); doc.setFontSize(9.5); doc.setTextColor(...ink);
+    doc.text(String(r[1]),75,y);
+    y+=7.2;
+  });
+  if(ctrlImg){
+    const iw=44, ih=iw/ctrlImg.ratio;
+    doc.addImage(ctrlImg.url,'JPEG',150,y+4,iw,Math.min(ih,30));
+    doc.setFontSize(8); doc.setTextColor(...mute);
+    doc.text(R.ctrl.name,172,y+8+Math.min(ih,30),{align:'center'});
+  }
+  doc.setFontSize(8); doc.setTextColor(...mute);
+  doc.text('Specifications are indicative — confirm final values with the manufacturer datasheet before ordering.',14,y+6);
+
+  /* wall preview + BOQ page */
+  doc.addPage('a4','portrait');
+  doc.setFillColor(...teal); doc.rect(0,0,210,3,'F');
+  doc.setFont('helvetica','bold'); doc.setFontSize(14); doc.setTextColor(...ink);
+  doc.text('Wall layout & bill of quantities',14,15);
+  try{
+    const cv=document.getElementById('wallCv');
+    const iw=182, ih=iw*(cv.height/cv.width);
+    doc.addImage(cv.toDataURL('image/png'),'PNG',14,21,iw,ih);
+    var by=21+ih+8;
+  }catch(e){ var by=30; }
+  doc.setFont('helvetica','bold'); doc.setFontSize(10); doc.setTextColor(...ink);
+  doc.text('BILL OF QUANTITIES',14,by);
+  by+=6;
+  boqRows().forEach((r,i)=>{
+    if(i%2===0){doc.setFillColor(245,247,246); doc.rect(14,by-4.2,182,7,'F');}
+    doc.setFont('helvetica','normal'); doc.setFontSize(9.5); doc.setTextColor(...ink);
+    doc.text(String(r[0]),17,by);
+    doc.setFont('helvetica','bold');
+    doc.text(String(r[1]),193,by,{align:'right'});
+    by+=7;
+  });
+  doc.setFontSize(8); doc.setTextColor(...mute);
+  doc.text('Margins — left '+Math.round(R.mL)+' mm · right '+Math.round(R.mR)+' mm · top '+Math.round(R.mT)+' mm · bottom '+Math.round(R.mB)+' mm   ('+R.align+' aligned)',14,by+5);
+
+  if(R.m.type==='module'){
+    doc.addPage('a4','portrait');
+    doc.setFillColor(...teal); doc.rect(0,0,210,3,'F');
+    doc.setFont('helvetica','bold'); doc.setFontSize(14); doc.setTextColor(...ink);
+    doc.text('Module accessories & part numbers',14,15);
+    doc.setFont('helvetica','normal'); doc.setFontSize(9); doc.setTextColor(...mute);
+    doc.text(R.m.name+'  ·  '+fmt(R.total)+' modules  ·  '+R.m.rcLoad+' modules/RCV card  ·  '+R.m.psuLoad+' modules/PSU',14,21);
+    let ay=32;
+    doc.setFillColor(14,27,42); doc.rect(14,ay-5.5,182,8,'F');
+    doc.setFont('helvetica','bold'); doc.setFontSize(9); doc.setTextColor(255,255,255);
+    doc.text('ITEM',17,ay); doc.text('ACTUAL',97,ay,{align:'right'});
+    doc.text('RECOMMENDED',126,ay,{align:'right'}); doc.text('PART NUMBER',131,ay);
+    ay+=9;
+    R.acc.rows.forEach((r,i)=>{
+      if(i%2===0){doc.setFillColor(245,247,246); doc.rect(14,ay-5,182,8,'F');}
+      doc.setFont('helvetica','normal'); doc.setFontSize(9); doc.setTextColor(...ink);
+      doc.text(String(r[0]),17,ay);
+      doc.text(String(r[1]),97,ay,{align:'right'});
+      doc.setFont('helvetica','bold');
+      doc.text(String(RECOMMEND(r[1])),126,ay,{align:'right'});
+      doc.setFont('helvetica','normal'); doc.setFontSize(8); doc.setTextColor(...mute);
+      doc.text(String(r[2]),131,ay);
+      ay+=8;
+    });
+    doc.setFontSize(8); doc.setTextColor(...mute);
+    doc.text('Recommended = actual + 10% spare.',14,ay+5);
+    doc.text('Main power cable = (total power / 0.85) / 3000 W  ·  Main signal cable = total pixels / 600,000.',14,ay+10);
+    doc.text('Controller port support:  '+R.rcvScenarios.map(s=>s.cards+' RCV cards @ '+s.load+' modules/card').join('   ·   '),14,ay+15);
+  }
+
+  drawDiagramPage(doc,'Cat6 data wiring plan','Port',R.perPort);
+  drawDiagramPage(doc,'Power daisy-chain plan','Circuit',R.perChain);
+
+  doc.save((pname.replace(/[^a-z0-9]+/gi,'-').toLowerCase()||'led-wall')+'-smartavtool.pdf');
+}
+
+function drawDiagramPage(doc,title,gName,cap){
+  doc.addPage('a4','landscape');
+  const ink=[14,27,42], mute=[122,135,148];
+  doc.setFillColor(14,124,134); doc.rect(0,0,297,3,'F');
+  if(logoData){ const lw=20; doc.addImage(logoData.url,'PNG',272,6,lw,lw/logoData.ratio); }
+  doc.setFont('helvetica','bold'); doc.setFontSize(14); doc.setTextColor(...ink);
+  doc.text(title,14,15);
+  const mn={col:'break on line boundary',serp:'break anywhere (ports filled)'};
+  const dirTxt = R.plan.prio==='v'
+    ? (R.plan.entry.includes('b')?'starts bottom, snakes up and over':'starts top, snakes down and over')
+    : (R.plan.entry.includes('l')?'starts left, snakes right and over':'starts right, snakes left and over');
+  const en={bl:'bottom left',tl:'top left',br:'bottom right',tr:'top right'};
+  doc.setFont('helvetica','normal'); doc.setFontSize(9.5); doc.setTextColor(...mute);
+  doc.text('Serpentine run   ·   Entry: '+en[R.plan.entry]+'   ·   '+gName+' break: '+mn[R.plan.mode]+'   ·   '+cap+' '+(R.m.type==='module'?'modules':'cabinets')+' per '+gName.toLowerCase(),14,21);
+  doc.setFontSize(9); doc.text('Path: '+dirTxt+', reversing each '+(R.plan.prio==='v'?'column':'row')+'. No long return runs.',14,25.5);
+
+  const COLS=R.cols, ROWS=R.rows;
+  const order=buildOrder(R.plan.entry,R.plan.prio,COLS,ROWS,true);
+  const availW=269, availH=160, gap=1.2;
+  const ratio=R.m.h/R.m.w;
+  let cw=Math.min((availW-gap*(COLS-1))/COLS, 16);
+  let chh=cw*ratio;
+  if(chh*ROWS+gap*(ROWS-1)>availH){ chh=(availH-gap*(ROWS-1))/ROWS; cw=chh/ratio; }
+  const ox=14+(availW-(cw*COLS+gap*(COLS-1)))/2, oy=28;
+  const cell=(c,r)=>[ox+c*(cw+gap), oy+r*(chh+gap)];
+  const showNum = cw>=6 && order.length<=800;
+
+  order.forEach((cr,i)=>{
+    const g=groupOf(i,R.plan.mode,R.plan.prio,cap,COLS,ROWS);
+    const col=GROUP_RGB[g%6];
+    const [x,yy]=cell(cr[0],cr[1]);
+    doc.setFillColor(col[0],col[1],col[2]);
+    doc.setDrawColor(col[0],col[1],col[2]);
+    doc.setGState(new doc.GState({opacity:0.18}));
+    doc.roundedRect(x,yy,cw,chh,0.8,0.8,'F');
+    doc.setGState(new doc.GState({opacity:1}));
+    doc.roundedRect(x,yy,cw,chh,0.8,0.8,'S');
+    if(showNum){
+      doc.setFontSize(Math.min(7,cw*0.55)); doc.setTextColor(col[0],col[1],col[2]);
+      doc.text(String(i+1), x+cw/2, yy+chh/2+1, {align:'center'});
+    }
+  });
+  doc.setLineWidth(0.5);
+  for(let i=0;i<order.length-1;i++){
+    const g=groupOf(i,R.plan.mode,R.plan.prio,cap,COLS,ROWS);
+    if(groupOf(i+1,R.plan.mode,R.plan.prio,cap,COLS,ROWS)!==g) continue;
+    const col=GROUP_RGB[g%6];
+    const [ax0,ay0]=cell(order[i][0],order[i][1]), [bx0,by0]=cell(order[i+1][0],order[i+1][1]);
+    const ax=ax0+cw/2, ay=ay0+chh/2, bx=bx0+cw/2, by=by0+chh/2;
+    doc.setDrawColor(col[0],col[1],col[2]);
+    doc.line(ax,ay,bx,by);
+    const mx=(ax+bx)/2,my=(ay+by)/2, an=Math.atan2(by-ay,bx-ax);
+    const s=1.6;
+    doc.setFillColor(col[0],col[1],col[2]);
+    doc.triangle(mx+Math.cos(an)*s*1.6, my+Math.sin(an)*s*1.6,
+                 mx+Math.cos(an+2.5)*s, my+Math.sin(an+2.5)*s,
+                 mx+Math.cos(an-2.5)*s, my+Math.sin(an-2.5)*s,'F');
+  }
+  doc.setLineWidth(0.2);
+
+  const counts={};
+  order.forEach((_,i)=>{const g=groupOf(i,R.plan.mode,R.plan.prio,cap,COLS,ROWS); counts[g]=(counts[g]||0)+1;});
+  let lx=14, ly=200;
+  doc.setFontSize(9);
+  Object.keys(counts).forEach(g=>{
+    const col=GROUP_RGB[g%6];
+    doc.setFillColor(col[0],col[1],col[2]);
+    doc.rect(lx,ly-3,3.5,3.5,'F');
+    doc.setTextColor(...ink);
+    const t=gName+' '+(+g+1)+': '+counts[g]+' units';
+    doc.text(t,lx+5.5,ly);
+    lx+=doc.getTextWidth(t)+14;
+    if(lx>250){lx=14; ly+=6;}
+  });
+  doc.setFontSize(8); doc.setTextColor(...mute);
+  doc.text('Circle marks unit #1 (signal entry). Arrows show chain direction. Generated by smartavtool.com',14,208);
+  const [fx,fy]=cell(order[0][0],order[0][1]);
+  doc.setDrawColor(37,99,235); doc.setLineWidth(0.6);
+  doc.circle(fx+cw/2, fy+chh/2, Math.min(cw,chh)/2+0.8,'S');
+  doc.setLineWidth(0.2);
+}
+
+/* ---------------- init ---------------- */
+fillModels();
+</script>
+</body>
+</html>
