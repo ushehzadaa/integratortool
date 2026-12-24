@@ -3,3 +3,7 @@ RewriteEngine On
 RewriteCond %{HTTP_HOST} ^www\.integratortool\.com$ [NC,OR]
 RewriteCond %{HTTPS} off
 RewriteRule ^(.*)$ https://integratortool.com/$1 [R=301,L]
+
+# Old standalone tool pages (Arabic default) -> new tool pages
+RewriteRule ^tools/keyboard-cps\.html$ /ar/keyboard-cps/ [R=301,L]
+RewriteRule ^tools/grade-calculator\.html$ /ar/grade/ [R=301,L]
