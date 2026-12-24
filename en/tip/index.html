@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tip Calculator | Calculate and Split Tips Instantly</title>
+<meta name="description" content="Calculate the tip, the total and split the bill evenly between any number of people.">
+<meta name="keywords" content="tip calculator, bill split calculator, restaurant tip calculator, split tip calculator">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://integratortool.com/en/tip/">
+<link rel="alternate" hreflang="en-US" href="https://integratortool.com/en/tip/">
+<link rel="alternate" hreflang="ar-SA" href="https://integratortool.com/ar/tip/">
+<link rel="alternate" hreflang="x-default" href="https://integratortool.com/en/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tip Calculator | Calculate and Split Tips Instantly">
+<meta property="og:description" content="Calculate the tip, the total and split the bill evenly between any number of people.">
+<meta property="og:url" content="https://integratortool.com/en/tip/">
+<meta property="og:site_name" content="Integrator Tools">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Tip Calculator", "description": "Calculate the tip, the total and split the bill evenly between any number of people.", "url": "https://integratortool.com/en/tip/", "inLanguage": "en-US", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much should I tip?", "acceptedAnswer": {"@type": "Answer", "text": "In the United States, 15 to 20 percent is customary for restaurant table service. Local customs differ, so check what is normal where you are."}}, {"@type": "Question", "name": "How do I split a bill evenly?", "acceptedAnswer": {"@type": "Answer", "text": "Set the number of people. The total, including tip, is divided by that number."}}, {"@type": "Question", "name": "How is the tip calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Tip equals the bill multiplied by the tip percentage, divided by 100."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://integratortool.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Finance", "item": "https://integratortool.com/en/finance/"}]}]</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="/en/">Integrator Tools</a>
+    <nav class="mainnav" aria-label="All tools">
+      <a href="/en/">Home</a>
+      <a href="/en/education/">Teachers &amp; Education</a><a href="/en/math/">Math</a><a href="/en/finance/">Finance</a><a href="/en/speed/">Speed &amp; Reaction Tests</a><a href="/en/utilities/">Utilities</a><a href="/en/av/">AV &amp; Network Tools</a>
+    </nav>
+    <a class="lang" href="/ar/tip/" hreflang="ar">العربية</a>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/en/">Home</a> / <a href="/en/finance/">Finance</a> / <span>Tip Calculator</span></nav>
+  <h1>Tip Calculator</h1>
+  <p class="lead">Enter the bill and pick a tip. The tip, the total and each person&#x27;s share update instantly.</p>
+  <section class="card noprint">
+  <div class="grid3">
+    <div class="field"><label for="bill">Bill amount</label><input type="number" id="bill" min="0" step="0.01" value="100"></div>
+    <div class="field"><label for="tip">Tip (%)</label><input type="number" id="tip" min="0" step="0.5" value="15"></div>
+    <div class="field"><label for="people">People</label><input type="number" id="people" min="1" step="1" value="1"></div>
+  </div>
+  <div class="actions" aria-label="Quick tip">
+    <button class="btn secondary small" type="button" data-pct="10">10%</button>
+    <button class="btn secondary small" type="button" data-pct="15">15%</button>
+    <button class="btn secondary small" type="button" data-pct="18">18%</button>
+    <button class="btn secondary small" type="button" data-pct="20">20%</button>
+    <button class="btn secondary small" type="button" data-pct="25">25%</button>
+  </div>
+</section>
+<section class="card">
+  <div class="stats">
+    <div class="stat"><div class="v" id="tipAmt">0.00</div><div class="k">Tip amount</div></div>
+    <div class="stat gold"><div class="v" id="total">0.00</div><div class="k">Total with tip</div></div>
+    <div class="stat"><div class="v" id="perPerson">0.00</div><div class="k">Each person pays</div></div>
+    <div class="stat"><div class="v" id="tipPer">0.00</div><div class="k">Tip per person</div></div>
+  </div>
+  <p class="hint">Amounts are rounded to 2 decimal places.</p>
+</section>
+  <section class="card">
+    <h2>How to use</h2>
+    <ol class="steps"><li>Enter the bill amount.</li><li>Pick a quick tip percentage or type your own.</li><li>Set the number of people to split the bill.</li><li>Read the tip, total and each person&#x27;s share.</li></ol>
+  </section>
+  <section class="card">
+    <h2>Frequently asked questions</h2>
+    <details class="faq"><summary>How much should I tip?</summary><p>In the United States, 15 to 20 percent is customary for restaurant table service. Local customs differ, so check what is normal where you are.</p></details><details class="faq"><summary>How do I split a bill evenly?</summary><p>Set the number of people. The total, including tip, is divided by that number.</p></details><details class="faq"><summary>How is the tip calculated?</summary><p>Tip equals the bill multiplied by the tip percentage, divided by 100.</p></details>
+  </section>
+  <section class="card">
+    <h2>Related tools</h2>
+    <ul class="related"><li><a href="/en/loan/">Loan Calculator</a></li><li><a href="/en/mortgage/">Mortgage Calculator</a></li><li><a href="/en/grade/">Quick Grade Calculator</a></li><li><a href="/en/gpa/">GPA Calculator</a></li></ul>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap grid-foot">
+    <div><strong>Integrator Tools</strong><p>Free online tools for teachers, students, finance and speed tests. Everything runs in your browser.</p></div>
+    <div><strong>Categories</strong><ul><li><a href="/en/education/">Teachers &amp; Education</a></li><li><a href="/en/math/">Math</a></li><li><a href="/en/finance/">Finance</a></li><li><a href="/en/speed/">Speed &amp; Reaction Tests</a></li><li><a href="/en/utilities/">Utilities</a></li><li><a href="/en/av/">AV &amp; Network Tools</a></li></ul></div>
+    <div><strong>All tools</strong><ul><li><a href="/en/grade/">Quick Grade Calculator</a></li><li><a href="/en/gpa/">GPA Calculator</a></li><li><a href="/en/percentage/">Percentage Calculator</a></li><li><a href="/en/tip/">Tip Calculator</a></li><li><a href="/en/loan/">Loan Calculator</a></li><li><a href="/en/mortgage/">Mortgage Calculator</a></li><li><a href="/en/password/">Password Generator</a></li><li><a href="/en/click-counter/">Click Counter</a></li><li><a href="/en/reaction/">Reaction Time Test</a></li><li><a href="/en/keyboard-cps/">Keyboard CPS Test</a></li><li><a href="/tools/led-wall-designer/">LED Wall Designer</a></li></ul></div>
+  </div>
+</footer>
+<script>window.S = {"bill": "Bill amount", "tip": "Tip (%)", "people": "People", "tipAmt": "Tip amount", "total": "Total with tip", "perPerson": "Each person pays", "tipPer": "Tip per person", "quick": "Quick tip", "note": "Amounts are rounded to 2 decimal places."};</script>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+function f(v){return isFinite(v)?v.toFixed(2):'0.00'}
+function run(){
+  var bill=Number($('bill').value)||0, pct=Number($('tip').value)||0, ppl=Math.max(1,Math.floor(Number($('people').value)||1));
+  var tip=bill*pct/100, total=bill+tip;
+  $('tipAmt').textContent=f(tip);
+  $('total').textContent=f(total);
+  $('perPerson').textContent=f(total/ppl);
+  $('tipPer').textContent=f(tip/ppl);
+}
+['bill','tip','people'].forEach(function(id){$(id).addEventListener('input',run)});
+document.querySelectorAll('[data-pct]').forEach(function(b){
+  b.addEventListener('click',function(){$('tip').value=b.getAttribute('data-pct');run()});
+});
+run();
+})();
+</script>
+</body>
+</html>

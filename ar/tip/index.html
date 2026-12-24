@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة الإكرامية | احسب وقسّم الفاتورة فوراً</title>
+<meta name="description" content="احسب قيمة الإكرامية والإجمالي، وقسّم الفاتورة بالتساوي بين أي عدد من الأشخاص.">
+<meta name="keywords" content="حاسبة الإكرامية, حاسبة البقشيش, تقسيم الفاتورة, حساب الإكرامية">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://integratortool.com/ar/tip/">
+<link rel="alternate" hreflang="ar-SA" href="https://integratortool.com/ar/tip/">
+<link rel="alternate" hreflang="en-US" href="https://integratortool.com/en/tip/">
+<link rel="alternate" hreflang="x-default" href="https://integratortool.com/en/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="حاسبة الإكرامية | احسب وقسّم الفاتورة فوراً">
+<meta property="og:description" content="احسب قيمة الإكرامية والإجمالي، وقسّم الفاتورة بالتساوي بين أي عدد من الأشخاص.">
+<meta property="og:url" content="https://integratortool.com/ar/tip/">
+<meta property="og:site_name" content="أدوات Integrator">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "حاسبة الإكرامية", "description": "احسب قيمة الإكرامية والإجمالي، وقسّم الفاتورة بالتساوي بين أي عدد من الأشخاص.", "url": "https://integratortool.com/ar/tip/", "inLanguage": "ar-SA", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كم يجب أن أعطي كإكرامية؟", "acceptedAnswer": {"@type": "Answer", "text": "العرف يختلف من بلد لآخر. اسأل عن العادة المتبعة في مكانك، ونسب 10% إلى 15% شائعة في كثير من المطاعم."}}, {"@type": "Question", "name": "كيف أقسم الفاتورة بالتساوي؟", "acceptedAnswer": {"@type": "Answer", "text": "حدد عدد الأشخاص، ويُقسم الإجمالي شاملاً الإكرامية على هذا العدد."}}, {"@type": "Question", "name": "كيف تُحسب الإكرامية؟", "acceptedAnswer": {"@type": "Answer", "text": "الإكرامية = قيمة الفاتورة × النسبة ÷ 100."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://integratortool.com/ar/"}, {"@type": "ListItem", "position": 2, "name": "المال والتمويل", "item": "https://integratortool.com/ar/finance/"}]}]</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="/ar/">أدوات Integrator</a>
+    <nav class="mainnav" aria-label="كل الأدوات">
+      <a href="/ar/">الرئيسية</a>
+      <a href="/ar/education/">المعلمون والتعليم</a><a href="/ar/math/">الرياضيات</a><a href="/ar/finance/">المال والتمويل</a><a href="/ar/speed/">اختبارات السرعة ورد الفعل</a><a href="/ar/utilities/">أدوات مساعدة</a><a href="/ar/av/">أدوات AV والشبكات</a>
+    </nav>
+    <a class="lang" href="/en/tip/" hreflang="en">English</a>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="crumbs" aria-label="مسار التنقل"><a href="/ar/">الرئيسية</a> / <a href="/ar/finance/">المال والتمويل</a> / <span>حاسبة الإكرامية</span></nav>
+  <h1>حاسبة الإكرامية</h1>
+  <p class="lead">أدخل قيمة الفاتورة واختر نسبة الإكرامية. تتحدث الإكرامية والإجمالي وحصة كل شخص فوراً.</p>
+  <section class="card noprint">
+  <div class="grid3">
+    <div class="field"><label for="bill">قيمة الفاتورة</label><input type="number" id="bill" min="0" step="0.01" value="100"></div>
+    <div class="field"><label for="tip">الإكرامية (%)</label><input type="number" id="tip" min="0" step="0.5" value="15"></div>
+    <div class="field"><label for="people">عدد الأشخاص</label><input type="number" id="people" min="1" step="1" value="1"></div>
+  </div>
+  <div class="actions" aria-label="اختيار سريع">
+    <button class="btn secondary small" type="button" data-pct="10">10%</button>
+    <button class="btn secondary small" type="button" data-pct="15">15%</button>
+    <button class="btn secondary small" type="button" data-pct="18">18%</button>
+    <button class="btn secondary small" type="button" data-pct="20">20%</button>
+    <button class="btn secondary small" type="button" data-pct="25">25%</button>
+  </div>
+</section>
+<section class="card">
+  <div class="stats">
+    <div class="stat"><div class="v" id="tipAmt">0.00</div><div class="k">قيمة الإكرامية</div></div>
+    <div class="stat gold"><div class="v" id="total">0.00</div><div class="k">الإجمالي مع الإكرامية</div></div>
+    <div class="stat"><div class="v" id="perPerson">0.00</div><div class="k">ما يدفعه كل شخص</div></div>
+    <div class="stat"><div class="v" id="tipPer">0.00</div><div class="k">الإكرامية لكل شخص</div></div>
+  </div>
+  <p class="hint">القيم مقربة إلى منزلتين عشريتين.</p>
+</section>
+  <section class="card">
+    <h2>طريقة الاستخدام</h2>
+    <ol class="steps"><li>أدخل قيمة الفاتورة.</li><li>اختر نسبة إكرامية سريعة أو اكتب نسبتك.</li><li>حدد عدد الأشخاص لتقسيم الفاتورة.</li><li>اقرأ قيمة الإكرامية والإجمالي وحصة كل شخص.</li></ol>
+  </section>
+  <section class="card">
+    <h2>الأسئلة الشائعة</h2>
+    <details class="faq"><summary>كم يجب أن أعطي كإكرامية؟</summary><p>العرف يختلف من بلد لآخر. اسأل عن العادة المتبعة في مكانك، ونسب 10% إلى 15% شائعة في كثير من المطاعم.</p></details><details class="faq"><summary>كيف أقسم الفاتورة بالتساوي؟</summary><p>حدد عدد الأشخاص، ويُقسم الإجمالي شاملاً الإكرامية على هذا العدد.</p></details><details class="faq"><summary>كيف تُحسب الإكرامية؟</summary><p>الإكرامية = قيمة الفاتورة × النسبة ÷ 100.</p></details>
+  </section>
+  <section class="card">
+    <h2>أدوات ذات صلة</h2>
+    <ul class="related"><li><a href="/ar/loan/">حاسبة القرض</a></li><li><a href="/ar/mortgage/">حاسبة الرهن العقاري</a></li><li><a href="/ar/grade/">حاسبة الدرجات السريعة</a></li><li><a href="/ar/gpa/">حاسبة المعدل التراكمي</a></li></ul>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap grid-foot">
+    <div><strong>أدوات Integrator</strong><p>أدوات مجانية على الإنترنت للمعلمين والطلاب والتمويل واختبارات السرعة. كل شيء يعمل داخل متصفحك.</p></div>
+    <div><strong>الأقسام</strong><ul><li><a href="/ar/education/">المعلمون والتعليم</a></li><li><a href="/ar/math/">الرياضيات</a></li><li><a href="/ar/finance/">المال والتمويل</a></li><li><a href="/ar/speed/">اختبارات السرعة ورد الفعل</a></li><li><a href="/ar/utilities/">أدوات مساعدة</a></li><li><a href="/ar/av/">أدوات AV والشبكات</a></li></ul></div>
+    <div><strong>كل الأدوات</strong><ul><li><a href="/ar/grade/">حاسبة الدرجات السريعة</a></li><li><a href="/ar/gpa/">حاسبة المعدل التراكمي</a></li><li><a href="/ar/percentage/">حاسبة النسبة المئوية</a></li><li><a href="/ar/tip/">حاسبة الإكرامية</a></li><li><a href="/ar/loan/">حاسبة القرض</a></li><li><a href="/ar/mortgage/">حاسبة الرهن العقاري</a></li><li><a href="/ar/password/">مولد كلمات المرور</a></li><li><a href="/ar/click-counter/">عداد النقرات</a></li><li><a href="/ar/reaction/">اختبار رد الفعل</a></li><li><a href="/ar/keyboard-cps/">اختبار CPS للوحة المفاتيح</a></li><li><a href="/tools/led-wall-designer/">مصمم شاشات LED</a></li></ul></div>
+  </div>
+</footer>
+<script>window.S = {"bill": "قيمة الفاتورة", "tip": "الإكرامية (%)", "people": "عدد الأشخاص", "tipAmt": "قيمة الإكرامية", "total": "الإجمالي مع الإكرامية", "perPerson": "ما يدفعه كل شخص", "tipPer": "الإكرامية لكل شخص", "quick": "اختيار سريع", "note": "القيم مقربة إلى منزلتين عشريتين."};</script>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+function f(v){return isFinite(v)?v.toFixed(2):'0.00'}
+function run(){
+  var bill=Number($('bill').value)||0, pct=Number($('tip').value)||0, ppl=Math.max(1,Math.floor(Number($('people').value)||1));
+  var tip=bill*pct/100, total=bill+tip;
+  $('tipAmt').textContent=f(tip);
+  $('total').textContent=f(total);
+  $('perPerson').textContent=f(total/ppl);
+  $('tipPer').textContent=f(tip/ppl);
+}
+['bill','tip','people'].forEach(function(id){$(id).addEventListener('input',run)});
+document.querySelectorAll('[data-pct]').forEach(function(b){
+  b.addEventListener('click',function(){$('tip').value=b.getAttribute('data-pct');run()});
+});
+run();
+})();
+</script>
+</body>
+</html>

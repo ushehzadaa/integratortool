@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة المعدل التراكمي الجامعي | معدل الفصل والتراكمي</title>
+<meta name="description" content="احسب معدل الفصل والمعدل التراكمي على مقياس 4.0. أضف المواد والساعات والمعدل السابق.">
+<meta name="keywords" content="حاسبة المعدل التراكمي, حاسبة GPA, معدل الفصل, حساب المعدل الجامعي, مقياس 4.0">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://integratortool.com/ar/gpa/">
+<link rel="alternate" hreflang="ar-SA" href="https://integratortool.com/ar/gpa/">
+<link rel="alternate" hreflang="en-US" href="https://integratortool.com/en/gpa/">
+<link rel="alternate" hreflang="x-default" href="https://integratortool.com/en/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="حاسبة المعدل التراكمي الجامعي | معدل الفصل والتراكمي">
+<meta property="og:description" content="احسب معدل الفصل والمعدل التراكمي على مقياس 4.0. أضف المواد والساعات والمعدل السابق.">
+<meta property="og:url" content="https://integratortool.com/ar/gpa/">
+<meta property="og:site_name" content="أدوات Integrator">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "حاسبة المعدل التراكمي الجامعي", "description": "احسب معدل الفصل والمعدل التراكمي على مقياس 4.0. أضف المواد والساعات والمعدل السابق.", "url": "https://integratortool.com/ar/gpa/", "inLanguage": "ar-SA", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف يُحسب المعدل التراكمي؟", "acceptedAnswer": {"@type": "Answer", "text": "المعدل يساوي مجموع نقاط الجودة مقسوماً على مجموع الساعات. كل تقدير له قيمة نقطية تُضرب في ساعات المادة."}}, {"@type": "Question", "name": "ما هو المعدل الجيد؟", "acceptedAnswer": {"@type": "Answer", "text": "كثير من الطلاب يهدفون إلى 3.0 أو أكثر، والمنح وبرامج الدراسات العليا غالباً تطلب 3.5 فما فوق، لكن الشروط تختلف."}}, {"@type": "Question", "name": "هل تُحتسب مواد النجاح والرسوب؟", "acceptedAnswer": {"@type": "Answer", "text": "مادة النجاح تمنح ساعات دون أن تغيّر المعدل، والرسوب عادة يُحسب 0.0. راجع دليل جامعتك لمعرفة السياسة."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://integratortool.com/ar/"}, {"@type": "ListItem", "position": 2, "name": "المعلمون والتعليم", "item": "https://integratortool.com/ar/education/"}]}]</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="/ar/">أدوات Integrator</a>
+    <nav class="mainnav" aria-label="كل الأدوات">
+      <a href="/ar/">الرئيسية</a>
+      <a href="/ar/education/">المعلمون والتعليم</a><a href="/ar/math/">الرياضيات</a><a href="/ar/finance/">المال والتمويل</a><a href="/ar/speed/">اختبارات السرعة ورد الفعل</a><a href="/ar/utilities/">أدوات مساعدة</a><a href="/ar/av/">أدوات AV والشبكات</a>
+    </nav>
+    <a class="lang" href="/en/gpa/" hreflang="en">English</a>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="crumbs" aria-label="مسار التنقل"><a href="/ar/">الرئيسية</a> / <a href="/ar/education/">المعلمون والتعليم</a> / <span>حاسبة المعدل التراكمي</span></nav>
+  <h1>حاسبة المعدل التراكمي الجامعي</h1>
+  <p class="lead">أدخل تقدير كل مادة وعدد ساعاتها. يتم تحديث معدل الفصل والمعدل التراكمي أثناء الكتابة.</p>
+  <section class="card noprint">
+  <div id="courses"></div>
+  <div class="actions"><button class="btn" id="add" type="button">إضافة مادة</button><button class="btn secondary" id="clear" type="button">مسح الكل</button></div>
+  <div class="grid3" style="margin-top:16px">
+    <div class="field"><label for="pCred">الساعات السابقة (اختياري)</label><input type="number" id="pCred" min="0" step="0.5" value="0"></div>
+    <div class="field"><label for="pGpa">المعدل التراكمي السابق (اختياري)</label><input type="number" id="pGpa" min="0" max="4.33" step="0.01"></div>
+    <div class="field"><label for="scale">قيمة A+</label><select id="scale"><option value="4">4.0</option><option value="4.33">4.33</option></select></div>
+  </div>
+  <p class="hint">بعض الجامعات تحسب A+ بقيمة 4.33. اختر المقياس الذي تعتمده جامعتك.</p>
+</section>
+<section class="card">
+  <div class="stats">
+    <div class="stat"><div class="v" id="semGpa">—</div><div class="k">معدل الفصل</div></div>
+    <div class="stat gold"><div class="v" id="cumGpa">—</div><div class="k">المعدل التراكمي</div></div>
+    <div class="stat"><div class="v" id="totCred">0</div><div class="k">ساعات هذا الفصل</div></div>
+  </div>
+</section>
+  <section class="card">
+    <h2>طريقة الاستخدام</h2>
+    <ol class="steps"><li>أضف كل مادة مع تقديرها وعدد ساعاتها.</li><li>اختيارياً أدخل الساعات السابقة والمعدل التراكمي السابق للحصول على المجموع.</li><li>اختر 4.0 أو 4.33 لقيمة A+ حسب جامعتك.</li><li>اقرأ معدل الفصل والمعدل التراكمي.</li></ol>
+  </section>
+  <section class="card">
+    <h2>الأسئلة الشائعة</h2>
+    <details class="faq"><summary>كيف يُحسب المعدل التراكمي؟</summary><p>المعدل يساوي مجموع نقاط الجودة مقسوماً على مجموع الساعات. كل تقدير له قيمة نقطية تُضرب في ساعات المادة.</p></details><details class="faq"><summary>ما هو المعدل الجيد؟</summary><p>كثير من الطلاب يهدفون إلى 3.0 أو أكثر، والمنح وبرامج الدراسات العليا غالباً تطلب 3.5 فما فوق، لكن الشروط تختلف.</p></details><details class="faq"><summary>هل تُحتسب مواد النجاح والرسوب؟</summary><p>مادة النجاح تمنح ساعات دون أن تغيّر المعدل، والرسوب عادة يُحسب 0.0. راجع دليل جامعتك لمعرفة السياسة.</p></details>
+  </section>
+  <section class="card">
+    <h2>أدوات ذات صلة</h2>
+    <ul class="related"><li><a href="/ar/grade/">حاسبة الدرجات السريعة</a></li><li><a href="/ar/percentage/">حاسبة النسبة المئوية</a></li><li><a href="/ar/tip/">حاسبة الإكرامية</a></li><li><a href="/ar/loan/">حاسبة القرض</a></li></ul>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap grid-foot">
+    <div><strong>أدوات Integrator</strong><p>أدوات مجانية على الإنترنت للمعلمين والطلاب والتمويل واختبارات السرعة. كل شيء يعمل داخل متصفحك.</p></div>
+    <div><strong>الأقسام</strong><ul><li><a href="/ar/education/">المعلمون والتعليم</a></li><li><a href="/ar/math/">الرياضيات</a></li><li><a href="/ar/finance/">المال والتمويل</a></li><li><a href="/ar/speed/">اختبارات السرعة ورد الفعل</a></li><li><a href="/ar/utilities/">أدوات مساعدة</a></li><li><a href="/ar/av/">أدوات AV والشبكات</a></li></ul></div>
+    <div><strong>كل الأدوات</strong><ul><li><a href="/ar/grade/">حاسبة الدرجات السريعة</a></li><li><a href="/ar/gpa/">حاسبة المعدل التراكمي</a></li><li><a href="/ar/percentage/">حاسبة النسبة المئوية</a></li><li><a href="/ar/tip/">حاسبة الإكرامية</a></li><li><a href="/ar/loan/">حاسبة القرض</a></li><li><a href="/ar/mortgage/">حاسبة الرهن العقاري</a></li><li><a href="/ar/password/">مولد كلمات المرور</a></li><li><a href="/ar/click-counter/">عداد النقرات</a></li><li><a href="/ar/reaction/">اختبار رد الفعل</a></li><li><a href="/ar/keyboard-cps/">اختبار CPS للوحة المفاتيح</a></li><li><a href="/tools/led-wall-designer/">مصمم شاشات LED</a></li></ul></div>
+  </div>
+</footer>
+<script>window.S = {"course": "المادة", "grade": "التقدير", "credits": "الساعات", "add": "إضافة مادة", "clear": "مسح الكل", "pCred": "الساعات السابقة (اختياري)", "pGpa": "المعدل التراكمي السابق (اختياري)", "aplus": "قيمة A+", "semGpa": "معدل الفصل", "cumGpa": "المعدل التراكمي", "totCred": "ساعات هذا الفصل", "remove": "حذف", "scaleHelp": "بعض الجامعات تحسب A+ بقيمة 4.33. اختر المقياس الذي تعتمده جامعتك."};</script>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var GR=['A+','A','A-','B+','B','B-','C+','C','C-','D+','D','D-','F'];
+var BASE={'A+':4,'A':4,'A-':3.7,'B+':3.3,'B':3,'B-':2.7,'C+':2.3,'C':2,'C-':1.7,'D+':1.3,'D':1,'D-':0.7,'F':0};
+function pts(g){if(g==='A+')return Number($('scale').value);return BASE[g]}
+function addRow(g,c){
+  var d=document.createElement('div'); d.className='crow';
+  d.style.cssText='display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:10px;margin-bottom:10px;align-items:center';
+  var sel=document.createElement('select'); sel.className='g';
+  GR.forEach(function(x){var o=document.createElement('option');o.value=x;o.textContent=x;if(x===g)o.selected=true;sel.appendChild(o)});
+  var inp=document.createElement('input'); inp.type='number'; inp.min='0'; inp.step='0.5'; inp.value=c; inp.className='c';
+  var rm=document.createElement('button'); rm.type='button'; rm.className='btn secondary small'; rm.textContent=S.remove;
+  rm.addEventListener('click',function(){d.remove();calc()});
+  d.appendChild(sel); d.appendChild(inp); d.appendChild(rm);
+  $('courses').appendChild(d);
+}
+function calc(){
+  var sp=0, sc=0;
+  var rows=document.querySelectorAll('#courses .crow');
+  for(var i=0;i<rows.length;i++){
+    var g=rows[i].querySelector('.g').value, c=Number(rows[i].querySelector('.c').value);
+    if(!(c>0))continue;
+    sp+=pts(g)*c; sc+=c;
+  }
+  $('semGpa').textContent = sc>0 ? (sp/sc).toFixed(2) : '—';
+  $('totCred').textContent = sc;
+  var pc=Number($('pCred').value)||0, pgRaw=$('pGpa').value, pg=pgRaw===''?null:Number(pgRaw);
+  var usePrior = pc>0 && pg!==null;
+  var den=(usePrior?pc:0)+sc, tot=(usePrior?pg*pc:0)+sp;
+  $('cumGpa').textContent = den>0 ? (tot/den).toFixed(2) : '—';
+}
+$('courses').addEventListener('input',calc);
+$('courses').addEventListener('change',calc);
+['pCred','pGpa','scale'].forEach(function(id){$(id).addEventListener('input',calc);$(id).addEventListener('change',calc)});
+$('add').addEventListener('click',function(){addRow('A',3);calc()});
+$('clear').addEventListener('click',function(){$('courses').innerHTML='';addRow('A',3);calc()});
+addRow('A',3); addRow('B+',4); addRow('A-',3); addRow('C+',2);
+calc();
+})();
+</script>
+</body>
+</html>

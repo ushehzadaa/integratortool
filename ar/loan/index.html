@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة القرض | القسط الشهري وإجمالي الفائدة</title>
+<meta name="description" content="احسب القسط الشهري وإجمالي التكلفة وإجمالي الفائدة لأي مبلغ ونسبة ومدة.">
+<meta name="keywords" content="حاسبة القرض, حاسبة القسط الشهري, حساب الفائدة, حاسبة التمويل الشخصي">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://integratortool.com/ar/loan/">
+<link rel="alternate" hreflang="ar-SA" href="https://integratortool.com/ar/loan/">
+<link rel="alternate" hreflang="en-US" href="https://integratortool.com/en/loan/">
+<link rel="alternate" hreflang="x-default" href="https://integratortool.com/en/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="حاسبة القرض | القسط الشهري وإجمالي الفائدة">
+<meta property="og:description" content="احسب القسط الشهري وإجمالي التكلفة وإجمالي الفائدة لأي مبلغ ونسبة ومدة.">
+<meta property="og:url" content="https://integratortool.com/ar/loan/">
+<meta property="og:site_name" content="أدوات Integrator">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "حاسبة القرض", "description": "احسب القسط الشهري وإجمالي التكلفة وإجمالي الفائدة لأي مبلغ ونسبة ومدة.", "url": "https://integratortool.com/ar/loan/", "inLanguage": "ar-SA", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف أخفض القسط الشهري؟", "acceptedAnswer": {"@type": "Answer", "text": "اقترض مبلغاً أقل، أو احصل على نسبة أقل، أو مدد السداد. المدة الأطول تخفض القسط لكنها غالباً ترفع إجمالي الفائدة."}}, {"@type": "Question", "name": "هل تشمل الحاسبة الضرائب والرسوم؟", "acceptedAnswer": {"@type": "Answer", "text": "لا، تشمل الأصل والفائدة فقط. الرسوم والتأمين والضرائب تُضاف بشكل منفصل."}}, {"@type": "Question", "name": "أي نسبة أدخل؟", "acceptedAnswer": {"@type": "Answer", "text": "أدخل النسبة السنوية من البنك. الحاسبة تقسمها على 12 للحصول على النسبة الشهرية."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://integratortool.com/ar/"}, {"@type": "ListItem", "position": 2, "name": "المال والتمويل", "item": "https://integratortool.com/ar/finance/"}]}]</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="/ar/">أدوات Integrator</a>
+    <nav class="mainnav" aria-label="كل الأدوات">
+      <a href="/ar/">الرئيسية</a>
+      <a href="/ar/education/">المعلمون والتعليم</a><a href="/ar/math/">الرياضيات</a><a href="/ar/finance/">المال والتمويل</a><a href="/ar/speed/">اختبارات السرعة ورد الفعل</a><a href="/ar/utilities/">أدوات مساعدة</a><a href="/ar/av/">أدوات AV والشبكات</a>
+    </nav>
+    <a class="lang" href="/en/loan/" hreflang="en">English</a>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="crumbs" aria-label="مسار التنقل"><a href="/ar/">الرئيسية</a> / <a href="/ar/finance/">المال والتمويل</a> / <span>حاسبة القرض</span></nav>
+  <h1>حاسبة القرض</h1>
+  <p class="lead">أدخل المبلغ ونسبة الفائدة والمدة لترى القسط الشهري وإجمالي ما تدفعه وإجمالي الفائدة.</p>
+  <section class="card noprint">
+  <div class="grid3">
+    <div class="field"><label for="amount">مبلغ القرض</label><input type="number" id="amount" min="0" step="100" value="100000"></div>
+    <div class="field"><label for="rate">نسبة الفائدة السنوية (%)</label><input type="number" id="rate" min="0" step="0.1" value="6"></div>
+    <div class="field"><label for="years">مدة القرض (بالسنوات)</label><input type="number" id="years" min="1" max="50" step="1" value="30"></div>
+  </div>
+</section>
+<section class="card">
+  <div class="stats">
+    <div class="stat gold"><div class="v" id="monthly">0.00</div><div class="k">القسط الشهري</div></div>
+    <div class="stat"><div class="v" id="total">0.00</div><div class="k">إجمالي ما يُدفع</div></div>
+    <div class="stat"><div class="v" id="interest">0.00</div><div class="k">إجمالي الفائدة</div></div>
+    <div class="stat"><div class="v" id="pct">0%</div><div class="k">الفائدة</div></div>
+  </div>
+  <div class="bars" aria-hidden="true"><span class="p" id="barP" style="width:100%"></span><span class="i" id="barI" style="width:0"></span></div>
+  <p class="hint">أصل المبلغ / الفائدة · تقديرات فقط. لا تشمل الضرائب أو التأمين أو الرسوم.</p>
+</section>
+  <section class="card">
+    <h2>طريقة الاستخدام</h2>
+    <ol class="steps"><li>أدخل مبلغ القرض.</li><li>أدخل نسبة الفائدة السنوية من البنك أو الممول.</li><li>أدخل المدة بالسنوات.</li><li>اقرأ القسط الشهري وإجمالي المدفوع وإجمالي الفائدة.</li></ol>
+  </section>
+  <section class="card">
+    <h2>الأسئلة الشائعة</h2>
+    <details class="faq"><summary>كيف أخفض القسط الشهري؟</summary><p>اقترض مبلغاً أقل، أو احصل على نسبة أقل، أو مدد السداد. المدة الأطول تخفض القسط لكنها غالباً ترفع إجمالي الفائدة.</p></details><details class="faq"><summary>هل تشمل الحاسبة الضرائب والرسوم؟</summary><p>لا، تشمل الأصل والفائدة فقط. الرسوم والتأمين والضرائب تُضاف بشكل منفصل.</p></details><details class="faq"><summary>أي نسبة أدخل؟</summary><p>أدخل النسبة السنوية من البنك. الحاسبة تقسمها على 12 للحصول على النسبة الشهرية.</p></details>
+  </section>
+  <section class="card">
+    <h2>أدوات ذات صلة</h2>
+    <ul class="related"><li><a href="/ar/tip/">حاسبة الإكرامية</a></li><li><a href="/ar/mortgage/">حاسبة الرهن العقاري</a></li><li><a href="/ar/grade/">حاسبة الدرجات السريعة</a></li><li><a href="/ar/gpa/">حاسبة المعدل التراكمي</a></li></ul>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap grid-foot">
+    <div><strong>أدوات Integrator</strong><p>أدوات مجانية على الإنترنت للمعلمين والطلاب والتمويل واختبارات السرعة. كل شيء يعمل داخل متصفحك.</p></div>
+    <div><strong>الأقسام</strong><ul><li><a href="/ar/education/">المعلمون والتعليم</a></li><li><a href="/ar/math/">الرياضيات</a></li><li><a href="/ar/finance/">المال والتمويل</a></li><li><a href="/ar/speed/">اختبارات السرعة ورد الفعل</a></li><li><a href="/ar/utilities/">أدوات مساعدة</a></li><li><a href="/ar/av/">أدوات AV والشبكات</a></li></ul></div>
+    <div><strong>كل الأدوات</strong><ul><li><a href="/ar/grade/">حاسبة الدرجات السريعة</a></li><li><a href="/ar/gpa/">حاسبة المعدل التراكمي</a></li><li><a href="/ar/percentage/">حاسبة النسبة المئوية</a></li><li><a href="/ar/tip/">حاسبة الإكرامية</a></li><li><a href="/ar/loan/">حاسبة القرض</a></li><li><a href="/ar/mortgage/">حاسبة الرهن العقاري</a></li><li><a href="/ar/password/">مولد كلمات المرور</a></li><li><a href="/ar/click-counter/">عداد النقرات</a></li><li><a href="/ar/reaction/">اختبار رد الفعل</a></li><li><a href="/ar/keyboard-cps/">اختبار CPS للوحة المفاتيح</a></li><li><a href="/tools/led-wall-designer/">مصمم شاشات LED</a></li></ul></div>
+  </div>
+</footer>
+<script>window.S = {"amount": "مبلغ القرض", "rate": "نسبة الفائدة السنوية (%)", "years": "مدة القرض (بالسنوات)", "monthly": "القسط الشهري", "total": "إجمالي ما يُدفع", "interest": "إجمالي الفائدة", "principal": "أصل المبلغ", "interestShare": "الفائدة", "note": "تقديرات فقط. لا تشمل الضرائب أو التأمين أو الرسوم."};</script>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+function f(v){return isFinite(v)?v.toFixed(2):'0.00'}
+function run(){
+  var P=Number($('amount').value)||0, rate=Number($('rate').value)||0, years=Number($('years').value)||0;
+  var n=Math.round(years*12), r=rate/100/12;
+  if(P<=0||n<=0){$('monthly').textContent='0.00';$('total').textContent='0.00';$('interest').textContent='0.00';$('pct').textContent='0%';return}
+  var m = r===0 ? P/n : P*r/(1-Math.pow(1+r,-n));
+  var total=m*n, interest=total-P, share=total>0?interest/total*100:0;
+  $('monthly').textContent=f(m); $('total').textContent=f(total); $('interest').textContent=f(interest);
+  $('pct').textContent=Math.round(share)+'%';
+  $('barI').style.width=share.toFixed(1)+'%'; $('barP').style.width=(100-share).toFixed(1)+'%';
+}
+['amount','rate','years'].forEach(function(id){$(id).addEventListener('input',run)});
+run();
+})();
+</script>
+</body>
+</html>

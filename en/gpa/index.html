@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>College GPA Calculator | Semester and Cumulative GPA</title>
+<meta name="description" content="Calculate your semester and cumulative GPA on the 4.0 scale. Add courses, credits and prior GPA.">
+<meta name="keywords" content="GPA calculator, college GPA calculator, cumulative GPA calculator, semester GPA, 4.0 scale">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://integratortool.com/en/gpa/">
+<link rel="alternate" hreflang="en-US" href="https://integratortool.com/en/gpa/">
+<link rel="alternate" hreflang="ar-SA" href="https://integratortool.com/ar/gpa/">
+<link rel="alternate" hreflang="x-default" href="https://integratortool.com/en/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="College GPA Calculator | Semester and Cumulative GPA">
+<meta property="og:description" content="Calculate your semester and cumulative GPA on the 4.0 scale. Add courses, credits and prior GPA.">
+<meta property="og:url" content="https://integratortool.com/en/gpa/">
+<meta property="og:site_name" content="Integrator Tools">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "College GPA Calculator", "description": "Calculate your semester and cumulative GPA on the 4.0 scale. Add courses, credits and prior GPA.", "url": "https://integratortool.com/en/gpa/", "inLanguage": "en-US", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is GPA calculated?", "acceptedAnswer": {"@type": "Answer", "text": "GPA equals total quality points divided by total credit hours. Each grade has a point value that is multiplied by the course credits."}}, {"@type": "Question", "name": "What is a good GPA?", "acceptedAnswer": {"@type": "Answer", "text": "Many students aim for 3.0 or higher. Scholarships and graduate programs often look for 3.5 or above, but requirements vary."}}, {"@type": "Question", "name": "Does a pass or fail class count?", "acceptedAnswer": {"@type": "Answer", "text": "A pass usually earns credit without changing GPA. A failing grade is usually 0.0. Check your college catalog for its policy."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://integratortool.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Teachers & Education", "item": "https://integratortool.com/en/education/"}]}]</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="/en/">Integrator Tools</a>
+    <nav class="mainnav" aria-label="All tools">
+      <a href="/en/">Home</a>
+      <a href="/en/education/">Teachers &amp; Education</a><a href="/en/math/">Math</a><a href="/en/finance/">Finance</a><a href="/en/speed/">Speed &amp; Reaction Tests</a><a href="/en/utilities/">Utilities</a><a href="/en/av/">AV &amp; Network Tools</a>
+    </nav>
+    <a class="lang" href="/ar/gpa/" hreflang="ar">العربية</a>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/en/">Home</a> / <a href="/en/education/">Teachers &amp; Education</a> / <span>GPA Calculator</span></nav>
+  <h1>College GPA Calculator</h1>
+  <p class="lead">Enter each course letter grade and credit hours. Your semester GPA and cumulative GPA update as you type.</p>
+  <section class="card noprint">
+  <div id="courses"></div>
+  <div class="actions"><button class="btn" id="add" type="button">Add course</button><button class="btn secondary" id="clear" type="button">Clear all</button></div>
+  <div class="grid3" style="margin-top:16px">
+    <div class="field"><label for="pCred">Prior credits (optional)</label><input type="number" id="pCred" min="0" step="0.5" value="0"></div>
+    <div class="field"><label for="pGpa">Prior cumulative GPA (optional)</label><input type="number" id="pGpa" min="0" max="4.33" step="0.01"></div>
+    <div class="field"><label for="scale">A+ value</label><select id="scale"><option value="4">4.0</option><option value="4.33">4.33</option></select></div>
+  </div>
+  <p class="hint">Some colleges count A+ as 4.33. Choose the scale your college uses.</p>
+</section>
+<section class="card">
+  <div class="stats">
+    <div class="stat"><div class="v" id="semGpa">—</div><div class="k">Semester GPA</div></div>
+    <div class="stat gold"><div class="v" id="cumGpa">—</div><div class="k">Cumulative GPA</div></div>
+    <div class="stat"><div class="v" id="totCred">0</div><div class="k">Credits this term</div></div>
+  </div>
+</section>
+  <section class="card">
+    <h2>How to use</h2>
+    <ol class="steps"><li>Add each course with its letter grade and credit hours.</li><li>Optionally enter your prior credits and cumulative GPA to get a running total.</li><li>Choose 4.0 or 4.33 for A+ depending on your college.</li><li>Read your semester and cumulative GPA.</li></ol>
+  </section>
+  <section class="card">
+    <h2>Frequently asked questions</h2>
+    <details class="faq"><summary>How is GPA calculated?</summary><p>GPA equals total quality points divided by total credit hours. Each grade has a point value that is multiplied by the course credits.</p></details><details class="faq"><summary>What is a good GPA?</summary><p>Many students aim for 3.0 or higher. Scholarships and graduate programs often look for 3.5 or above, but requirements vary.</p></details><details class="faq"><summary>Does a pass or fail class count?</summary><p>A pass usually earns credit without changing GPA. A failing grade is usually 0.0. Check your college catalog for its policy.</p></details>
+  </section>
+  <section class="card">
+    <h2>Related tools</h2>
+    <ul class="related"><li><a href="/en/grade/">Quick Grade Calculator</a></li><li><a href="/en/percentage/">Percentage Calculator</a></li><li><a href="/en/tip/">Tip Calculator</a></li><li><a href="/en/loan/">Loan Calculator</a></li></ul>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap grid-foot">
+    <div><strong>Integrator Tools</strong><p>Free online tools for teachers, students, finance and speed tests. Everything runs in your browser.</p></div>
+    <div><strong>Categories</strong><ul><li><a href="/en/education/">Teachers &amp; Education</a></li><li><a href="/en/math/">Math</a></li><li><a href="/en/finance/">Finance</a></li><li><a href="/en/speed/">Speed &amp; Reaction Tests</a></li><li><a href="/en/utilities/">Utilities</a></li><li><a href="/en/av/">AV &amp; Network Tools</a></li></ul></div>
+    <div><strong>All tools</strong><ul><li><a href="/en/grade/">Quick Grade Calculator</a></li><li><a href="/en/gpa/">GPA Calculator</a></li><li><a href="/en/percentage/">Percentage Calculator</a></li><li><a href="/en/tip/">Tip Calculator</a></li><li><a href="/en/loan/">Loan Calculator</a></li><li><a href="/en/mortgage/">Mortgage Calculator</a></li><li><a href="/en/password/">Password Generator</a></li><li><a href="/en/click-counter/">Click Counter</a></li><li><a href="/en/reaction/">Reaction Time Test</a></li><li><a href="/en/keyboard-cps/">Keyboard CPS Test</a></li><li><a href="/tools/led-wall-designer/">LED Wall Designer</a></li></ul></div>
+  </div>
+</footer>
+<script>window.S = {"course": "Course", "grade": "Grade", "credits": "Credits", "add": "Add course", "clear": "Clear all", "pCred": "Prior credits (optional)", "pGpa": "Prior cumulative GPA (optional)", "aplus": "A+ value", "semGpa": "Semester GPA", "cumGpa": "Cumulative GPA", "totCred": "Credits this term", "remove": "Remove", "scaleHelp": "Some colleges count A+ as 4.33. Choose the scale your college uses."};</script>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var GR=['A+','A','A-','B+','B','B-','C+','C','C-','D+','D','D-','F'];
+var BASE={'A+':4,'A':4,'A-':3.7,'B+':3.3,'B':3,'B-':2.7,'C+':2.3,'C':2,'C-':1.7,'D+':1.3,'D':1,'D-':0.7,'F':0};
+function pts(g){if(g==='A+')return Number($('scale').value);return BASE[g]}
+function addRow(g,c){
+  var d=document.createElement('div'); d.className='crow';
+  d.style.cssText='display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:10px;margin-bottom:10px;align-items:center';
+  var sel=document.createElement('select'); sel.className='g';
+  GR.forEach(function(x){var o=document.createElement('option');o.value=x;o.textContent=x;if(x===g)o.selected=true;sel.appendChild(o)});
+  var inp=document.createElement('input'); inp.type='number'; inp.min='0'; inp.step='0.5'; inp.value=c; inp.className='c';
+  var rm=document.createElement('button'); rm.type='button'; rm.className='btn secondary small'; rm.textContent=S.remove;
+  rm.addEventListener('click',function(){d.remove();calc()});
+  d.appendChild(sel); d.appendChild(inp); d.appendChild(rm);
+  $('courses').appendChild(d);
+}
+function calc(){
+  var sp=0, sc=0;
+  var rows=document.querySelectorAll('#courses .crow');
+  for(var i=0;i<rows.length;i++){
+    var g=rows[i].querySelector('.g').value, c=Number(rows[i].querySelector('.c').value);
+    if(!(c>0))continue;
+    sp+=pts(g)*c; sc+=c;
+  }
+  $('semGpa').textContent = sc>0 ? (sp/sc).toFixed(2) : '—';
+  $('totCred').textContent = sc;
+  var pc=Number($('pCred').value)||0, pgRaw=$('pGpa').value, pg=pgRaw===''?null:Number(pgRaw);
+  var usePrior = pc>0 && pg!==null;
+  var den=(usePrior?pc:0)+sc, tot=(usePrior?pg*pc:0)+sp;
+  $('cumGpa').textContent = den>0 ? (tot/den).toFixed(2) : '—';
+}
+$('courses').addEventListener('input',calc);
+$('courses').addEventListener('change',calc);
+['pCred','pGpa','scale'].forEach(function(id){$(id).addEventListener('input',calc);$(id).addEventListener('change',calc)});
+$('add').addEventListener('click',function(){addRow('A',3);calc()});
+$('clear').addEventListener('click',function(){$('courses').innerHTML='';addRow('A',3);calc()});
+addRow('A',3); addRow('B+',4); addRow('A-',3); addRow('C+',2);
+calc();
+})();
+</script>
+</body>
+</html>

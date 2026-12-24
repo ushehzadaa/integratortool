@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick Grade Calculator for Teachers | Grade Chart Online</title>
+<meta name="description" content="See every score and letter grade for a test in one chart. Custom grade scale, wrong-answer tally and print.">
+<meta name="keywords" content="grade calculator, teacher grade calculator, test score chart, letter grade chart, quick grade calculator">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://integratortool.com/en/grade/">
+<link rel="alternate" hreflang="en-US" href="https://integratortool.com/en/grade/">
+<link rel="alternate" hreflang="ar-SA" href="https://integratortool.com/ar/grade/">
+<link rel="alternate" hreflang="x-default" href="https://integratortool.com/en/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Quick Grade Calculator for Teachers | Grade Chart Online">
+<meta property="og:description" content="See every score and letter grade for a test in one chart. Custom grade scale, wrong-answer tally and print.">
+<meta property="og:url" content="https://integratortool.com/en/grade/">
+<meta property="og:site_name" content="Integrator Tools">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Quick Grade Calculator for Teachers", "description": "See every score and letter grade for a test in one chart. Custom grade scale, wrong-answer tally and print.", "url": "https://integratortool.com/en/grade/", "inLanguage": "en-US", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a quick grade calculator?", "acceptedAnswer": {"@type": "Answer", "text": "It is a digital replacement for the classic paper grade slide. You enter the question count and see every score and letter grade."}}, {"@type": "Question", "name": "Can I change the grade scale?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Change the minimum percentages for A, B, C and D. Your scale is remembered on your device."}}, {"@type": "Question", "name": "Is my data sent anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything runs in your browser and scores are never sent or stored on a server."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://integratortool.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Teachers & Education", "item": "https://integratortool.com/en/education/"}]}]</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="/en/">Integrator Tools</a>
+    <nav class="mainnav" aria-label="All tools">
+      <a href="/en/">Home</a>
+      <a href="/en/education/">Teachers &amp; Education</a><a href="/en/math/">Math</a><a href="/en/finance/">Finance</a><a href="/en/speed/">Speed &amp; Reaction Tests</a><a href="/en/utilities/">Utilities</a><a href="/en/av/">AV &amp; Network Tools</a>
+    </nav>
+    <a class="lang" href="/ar/grade/" hreflang="ar">العربية</a>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/en/">Home</a> / <a href="/en/education/">Teachers &amp; Education</a> / <span>Quick Grade Calculator</span></nav>
+  <h1>Quick Grade Calculator for Teachers</h1>
+  <p class="lead">Enter the number of questions once and see every possible score and letter grade in one chart. Tap +1 for each wrong answer while grading a stack of tests.</p>
+  <section class="card noprint">
+  <div class="grid2">
+    <div class="field"><label for="q">Number of questions</label><input type="number" id="q" min="1" max="500" value="20"></div>
+    <div class="field" style="justify-content:flex-end"><label class="check"><input type="checkbox" id="dec"> Show decimals (e.g. 87.5%)</label></div>
+  </div>
+  <div class="scale">
+    <div class="field"><label for="gA">Minimum % for A</label><input type="number" id="gA" min="0" max="100" value="90"></div>
+    <div class="field"><label for="gB">Minimum % for B</label><input type="number" id="gB" min="0" max="100" value="80"></div>
+    <div class="field"><label for="gC">Minimum % for C</label><input type="number" id="gC" min="0" max="100" value="70"></div>
+    <div class="field"><label for="gD">Minimum % for D</label><input type="number" id="gD" min="0" max="100" value="60"></div>
+  </div>
+  <p class="hint">Anything below the D minimum is an F.</p>
+  <div class="actions"><button class="btn secondary" id="resetScale" type="button">Reset scale (90 / 80 / 70 / 60)</button><button class="btn" id="print" type="button">Print chart</button></div>
+  <div class="error" id="err" role="alert"></div>
+</section>
+<section class="card">
+  <h2>Wrong answers tally</h2>
+  <div class="actions">
+    <button class="btn" id="plus" type="button">+1 wrong</button>
+    <button class="btn secondary" id="minus" type="button">Undo (-1)</button>
+    <button class="btn secondary" id="zero" type="button">Reset tally</button>
+  </div>
+  <p class="status" id="tally"></p>
+  <p class="hint">Tip: press W on your keyboard for each wrong answer.</p>
+</section>
+<section class="card">
+  <h2>Grade chart</h2>
+  <div class="tablewrap"><table><thead><tr><th>Wrong</th><th>Correct</th><th>Score</th><th>Grade</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+  <section class="card">
+    <h2>How to use</h2>
+    <ol class="steps"><li>Enter the total number of questions on the test.</li><li>Adjust the grade scale if your school uses different cut-offs.</li><li>For each paper, press +1 wrong or the W key for every wrong answer.</li><li>Print the chart, or read the row that matches the number of mistakes.</li></ol>
+  </section>
+  <section class="card">
+    <h2>Frequently asked questions</h2>
+    <details class="faq"><summary>What is a quick grade calculator?</summary><p>It is a digital replacement for the classic paper grade slide. You enter the question count and see every score and letter grade.</p></details><details class="faq"><summary>Can I change the grade scale?</summary><p>Yes. Change the minimum percentages for A, B, C and D. Your scale is remembered on your device.</p></details><details class="faq"><summary>Is my data sent anywhere?</summary><p>No. Everything runs in your browser and scores are never sent or stored on a server.</p></details>
+  </section>
+  <section class="card">
+    <h2>Related tools</h2>
+    <ul class="related"><li><a href="/en/gpa/">GPA Calculator</a></li><li><a href="/en/percentage/">Percentage Calculator</a></li><li><a href="/en/tip/">Tip Calculator</a></li><li><a href="/en/loan/">Loan Calculator</a></li></ul>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap grid-foot">
+    <div><strong>Integrator Tools</strong><p>Free online tools for teachers, students, finance and speed tests. Everything runs in your browser.</p></div>
+    <div><strong>Categories</strong><ul><li><a href="/en/education/">Teachers &amp; Education</a></li><li><a href="/en/math/">Math</a></li><li><a href="/en/finance/">Finance</a></li><li><a href="/en/speed/">Speed &amp; Reaction Tests</a></li><li><a href="/en/utilities/">Utilities</a></li><li><a href="/en/av/">AV &amp; Network Tools</a></li></ul></div>
+    <div><strong>All tools</strong><ul><li><a href="/en/grade/">Quick Grade Calculator</a></li><li><a href="/en/gpa/">GPA Calculator</a></li><li><a href="/en/percentage/">Percentage Calculator</a></li><li><a href="/en/tip/">Tip Calculator</a></li><li><a href="/en/loan/">Loan Calculator</a></li><li><a href="/en/mortgage/">Mortgage Calculator</a></li><li><a href="/en/password/">Password Generator</a></li><li><a href="/en/click-counter/">Click Counter</a></li><li><a href="/en/reaction/">Reaction Time Test</a></li><li><a href="/en/keyboard-cps/">Keyboard CPS Test</a></li><li><a href="/tools/led-wall-designer/">LED Wall Designer</a></li></ul></div>
+  </div>
+</footer>
+<script>window.S = {"q": "Number of questions", "dec": "Show decimals (e.g. 87.5%)", "lA": "Minimum % for A", "lB": "Minimum % for B", "lC": "Minimum % for C", "lD": "Minimum % for D", "fail": "Anything below the D minimum is an F.", "resetScale": "Reset scale (90 / 80 / 70 / 60)", "print": "Print chart", "tallyTitle": "Wrong answers tally", "plus": "+1 wrong", "minus": "Undo (-1)", "zero": "Reset tally", "wkey": "Tip: press W on your keyboard for each wrong answer.", "chart": "Grade chart", "missed": "Wrong", "correct": "Correct", "score": "Score", "grade": "Grade", "tally": "Wrong: {w} · Score: {p} · Grade: {g}", "errRange": "Enter a number of questions from 1 to 500.", "errScale": "Grade cut-offs must be numbers between 0 and 100.", "errOrder": "Cut-offs must go down: A > B > C > D."};</script>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var ids={A:'gA',B:'gB',C:'gC',D:'gD'}, DEF={A:90,B:80,C:70,D:60};
+var wrong=0;
+try{var saved=JSON.parse(localStorage.getItem('gradeScale')||'null');
+  if(saved){for(var k in ids){if(typeof saved[k]==='number')$(ids[k]).value=saved[k]}}}catch(e){}
+function scale(){var s={};for(var k in ids){var r=$(ids[k]).value;s[k]=r===''?NaN:Number(r)}return s}
+function problem(n,s){
+  if(!(n>=1&&n<=500))return S.errRange;
+  for(var k in s){if(!isFinite(s[k])||s[k]<0||s[k]>100)return S.errScale}
+  if(!(s.A>s.B&&s.B>s.C&&s.C>s.D))return S.errOrder;
+  return '';
+}
+function letter(p,s){return p>=s.A?'A':p>=s.B?'B':p>=s.C?'C':p>=s.D?'D':'F'}
+function render(){
+  var n=Math.floor(Number($('q').value)), s=scale(), err=problem(n,s);
+  $('err').textContent=err;
+  if(err){$('rows').innerHTML='';$('tally').textContent='';return}
+  if(wrong>n)wrong=n; if(wrong<0)wrong=0;
+  try{localStorage.setItem('gradeScale',JSON.stringify(s))}catch(e){}
+  var dec=$('dec').checked, h='';
+  for(var m=0;m<=n;m++){
+    var c=n-m, p=c/n*100, shown=dec?p.toFixed(1)+'%':Math.round(p)+'%';
+    h+='<tr'+(m===wrong?' class="hit"':'')+'><td class="num">'+m+'</td><td class="num">'+c+'</td><td class="num">'+shown+'</td><td class="grade">'+letter(p,s)+'</td></tr>';
+  }
+  $('rows').innerHTML=h;
+  var c2=n-wrong, p2=c2/n*100;
+  $('tally').textContent=S.tally.replace('{w}',wrong).replace('{p}',p2.toFixed(1)+'%').replace('{g}',letter(p2,s));
+}
+['q','gA','gB','gC','gD'].forEach(function(id){$(id).addEventListener('input',render)});
+$('dec').addEventListener('change',render);
+$('plus').addEventListener('click',function(){wrong++;render()});
+$('minus').addEventListener('click',function(){wrong--;render()});
+$('zero').addEventListener('click',function(){wrong=0;render()});
+$('resetScale').addEventListener('click',function(){for(var k in ids)$(ids[k]).value=DEF[k];render()});
+$('print').addEventListener('click',function(){window.print()});
+document.addEventListener('keydown',function(e){
+  if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT')return;
+  if(e.key==='w'||e.key==='W'){wrong++;render()}
+});
+render();
+})();
+</script>
+</body>
+</html>

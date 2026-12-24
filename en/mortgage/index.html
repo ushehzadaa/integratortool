@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mortgage Calculator | Monthly Payment and Term Comparison</title>
+<meta name="description" content="Estimate your mortgage payment and total interest, and compare 15, 20, 25 and 30 year terms.">
+<meta name="keywords" content="mortgage calculator, home loan calculator, mortgage payment calculator, 15 year vs 30 year mortgage">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://integratortool.com/en/mortgage/">
+<link rel="alternate" hreflang="en-US" href="https://integratortool.com/en/mortgage/">
+<link rel="alternate" hreflang="ar-SA" href="https://integratortool.com/ar/mortgage/">
+<link rel="alternate" hreflang="x-default" href="https://integratortool.com/en/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mortgage Calculator | Monthly Payment and Term Comparison">
+<meta property="og:description" content="Estimate your mortgage payment and total interest, and compare 15, 20, 25 and 30 year terms.">
+<meta property="og:url" content="https://integratortool.com/en/mortgage/">
+<meta property="og:site_name" content="Integrator Tools">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Mortgage Calculator", "description": "Estimate your mortgage payment and total interest, and compare 15, 20, 25 and 30 year terms.", "url": "https://integratortool.com/en/mortgage/", "inLanguage": "en-US", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does this include taxes and insurance?", "acceptedAnswer": {"@type": "Answer", "text": "No. It covers principal and interest only. Taxes, insurance, PMI and HOA dues are extra."}}, {"@type": "Question", "name": "How does the term affect what I pay?", "acceptedAnswer": {"@type": "Answer", "text": "A longer term lowers the monthly payment but raises total interest. A shorter term costs more each month but much less in interest overall."}}, {"@type": "Question", "name": "Should I enter the home price or the loan amount?", "acceptedAnswer": {"@type": "Answer", "text": "Enter the loan amount, which is the home price minus the down payment."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://integratortool.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Finance", "item": "https://integratortool.com/en/finance/"}]}]</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="/en/">Integrator Tools</a>
+    <nav class="mainnav" aria-label="All tools">
+      <a href="/en/">Home</a>
+      <a href="/en/education/">Teachers &amp; Education</a><a href="/en/math/">Math</a><a href="/en/finance/">Finance</a><a href="/en/speed/">Speed &amp; Reaction Tests</a><a href="/en/utilities/">Utilities</a><a href="/en/av/">AV &amp; Network Tools</a>
+    </nav>
+    <a class="lang" href="/ar/mortgage/" hreflang="ar">العربية</a>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/en/">Home</a> / <a href="/en/finance/">Finance</a> / <span>Mortgage Calculator</span></nav>
+  <h1>Mortgage Calculator</h1>
+  <p class="lead">Enter the loan amount, rate and term. Then compare shorter and longer terms side by side.</p>
+  <section class="card noprint">
+  <div class="grid3">
+    <div class="field"><label for="amount">Home loan amount</label><input type="number" id="amount" min="0" step="1000" value="500000"></div>
+    <div class="field"><label for="rate">Interest rate (% per year)</label><input type="number" id="rate" min="0" step="0.1" value="5"></div>
+    <div class="field"><label for="years">Term (years)</label><input type="number" id="years" min="1" max="50" step="1" value="30"></div>
+  </div>
+</section>
+<section class="card">
+  <div class="stats">
+    <div class="stat gold"><div class="v" id="monthly">0.00</div><div class="k">Monthly payment</div></div>
+    <div class="stat"><div class="v" id="total">0.00</div><div class="k">Total cost of mortgage</div></div>
+    <div class="stat"><div class="v" id="interest">0.00</div><div class="k">Total interest paid</div></div>
+  </div>
+  <p class="hint">Estimates only. Taxes, insurance, PMI and HOA dues are not included.</p>
+</section>
+<section class="card">
+  <h2>Compare terms at the same amount and rate</h2>
+  <div class="tablewrap"><table><thead><tr><th>Term</th><th>Monthly</th><th>Total cost of mortgage</th><th>Total interest</th></tr></thead><tbody id="cmp"></tbody></table></div>
+</section>
+  <section class="card">
+    <h2>How to use</h2>
+    <ol class="steps"><li>Enter the loan amount: the home price minus your down payment.</li><li>Enter the annual interest rate and the term in years.</li><li>Read your monthly payment and total interest.</li><li>Compare the 15, 20, 25 and 30 year table to see the trade-off.</li></ol>
+  </section>
+  <section class="card">
+    <h2>Frequently asked questions</h2>
+    <details class="faq"><summary>Does this include taxes and insurance?</summary><p>No. It covers principal and interest only. Taxes, insurance, PMI and HOA dues are extra.</p></details><details class="faq"><summary>How does the term affect what I pay?</summary><p>A longer term lowers the monthly payment but raises total interest. A shorter term costs more each month but much less in interest overall.</p></details><details class="faq"><summary>Should I enter the home price or the loan amount?</summary><p>Enter the loan amount, which is the home price minus the down payment.</p></details>
+  </section>
+  <section class="card">
+    <h2>Related tools</h2>
+    <ul class="related"><li><a href="/en/tip/">Tip Calculator</a></li><li><a href="/en/loan/">Loan Calculator</a></li><li><a href="/en/grade/">Quick Grade Calculator</a></li><li><a href="/en/gpa/">GPA Calculator</a></li></ul>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap grid-foot">
+    <div><strong>Integrator Tools</strong><p>Free online tools for teachers, students, finance and speed tests. Everything runs in your browser.</p></div>
+    <div><strong>Categories</strong><ul><li><a href="/en/education/">Teachers &amp; Education</a></li><li><a href="/en/math/">Math</a></li><li><a href="/en/finance/">Finance</a></li><li><a href="/en/speed/">Speed &amp; Reaction Tests</a></li><li><a href="/en/utilities/">Utilities</a></li><li><a href="/en/av/">AV &amp; Network Tools</a></li></ul></div>
+    <div><strong>All tools</strong><ul><li><a href="/en/grade/">Quick Grade Calculator</a></li><li><a href="/en/gpa/">GPA Calculator</a></li><li><a href="/en/percentage/">Percentage Calculator</a></li><li><a href="/en/tip/">Tip Calculator</a></li><li><a href="/en/loan/">Loan Calculator</a></li><li><a href="/en/mortgage/">Mortgage Calculator</a></li><li><a href="/en/password/">Password Generator</a></li><li><a href="/en/click-counter/">Click Counter</a></li><li><a href="/en/reaction/">Reaction Time Test</a></li><li><a href="/en/keyboard-cps/">Keyboard CPS Test</a></li><li><a href="/tools/led-wall-designer/">LED Wall Designer</a></li></ul></div>
+  </div>
+</footer>
+<script>window.S = {"amount": "Home loan amount", "rate": "Interest rate (% per year)", "years": "Term (years)", "monthly": "Monthly payment", "total": "Total cost of mortgage", "interest": "Total interest paid", "compare": "Compare terms at the same amount and rate", "term": "Term", "pay": "Monthly", "totInt": "Total interest", "note": "Estimates only. Taxes, insurance, PMI and HOA dues are not included."};</script>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+function f(v){return isFinite(v)?v.toFixed(2):'0.00'}
+function pay(P,rate,years){
+  var n=Math.round(years*12), r=rate/100/12;
+  if(P<=0||n<=0)return null;
+  var m = r===0 ? P/n : P*r/(1-Math.pow(1+r,-n));
+  return {m:m,total:m*n,interest:m*n-P};
+}
+function run(){
+  var P=Number($('amount').value)||0, rate=Number($('rate').value)||0, years=Number($('years').value)||0;
+  var a=pay(P,rate,years);
+  $('monthly').textContent=a?f(a.m):'0.00';
+  $('total').textContent=a?f(a.total):'0.00';
+  $('interest').textContent=a?f(a.interest):'0.00';
+  var h='';
+  [15,20,25,30].forEach(function(y){
+    var b=pay(P,rate,y); if(!b)return;
+    h+='<tr><td class="num">'+y+'</td><td class="num">'+f(b.m)+'</td><td class="num">'+f(b.total)+'</td><td class="num">'+f(b.interest)+'</td></tr>';
+  });
+  $('cmp').innerHTML=h;
+}
+['amount','rate','years'].forEach(function(id){$(id).addEventListener('input',run)});
+run();
+})();
+</script>
+</body>
+</html>
