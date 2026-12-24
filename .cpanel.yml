@@ -2,4 +2,4 @@
 deployment:
   tasks:
     - export DEPLOYPATH=/home/smartavtool/public_html/
-    - /bin/cp -R index.html robots.txt sitemap.xml assets en ar tools $DEPLOYPATH
+    - /bin/cp -R index.html robots.txt sitemap.xml .htaccess assets en ar tools $DEPLOYPATH

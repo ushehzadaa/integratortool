@@ -1,0 +1,5 @@
+# Single 301 hop: http:// and www. both go to https://integratortool.com
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\.integratortool\.com$ [NC,OR]
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://integratortool.com/$1 [R=301,L]
