@@ -1,0 +1,7 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/smartavtool/public_html/tools/
+    - /bin/mkdir -p $DEPLOYPATH
+    - /bin/cp -f tools/keyboard-cps.html $DEPLOYPATH
+    - /bin/cp -f tools/grade-calculator.html $DEPLOYPATH
