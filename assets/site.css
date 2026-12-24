@@ -89,18 +89,18 @@ details.faq p{color:var(--muted);margin:8px 0 0}
 /* home + category tiles (compact) */
 .cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
 .cat{margin:0;min-width:0;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 14px 16px;box-shadow:var(--shadow)}
-.cat.cat-education{background-image:url("/assets/cat/education.svg");background-repeat:repeat}
-html[data-theme="dark"] .cat.cat-education{background-image:url("/assets/cat/dark-education.svg")}
-.cat.cat-math{background-image:url("/assets/cat/math.svg");background-repeat:repeat}
-html[data-theme="dark"] .cat.cat-math{background-image:url("/assets/cat/dark-math.svg")}
-.cat.cat-finance{background-image:url("/assets/cat/finance.svg");background-repeat:repeat}
-html[data-theme="dark"] .cat.cat-finance{background-image:url("/assets/cat/dark-finance.svg")}
-.cat.cat-speed{background-image:url("/assets/cat/speed.svg");background-repeat:repeat}
-html[data-theme="dark"] .cat.cat-speed{background-image:url("/assets/cat/dark-speed.svg")}
-.cat.cat-utilities{background-image:url("/assets/cat/utilities.svg");background-repeat:repeat}
-html[data-theme="dark"] .cat.cat-utilities{background-image:url("/assets/cat/dark-utilities.svg")}
-.cat.cat-av{background-image:url("/assets/cat/av.svg");background-repeat:repeat}
-html[data-theme="dark"] .cat.cat-av{background-image:url("/assets/cat/dark-av.svg")}
+.cat.cat-education .grid-tiles{background-image:url("/assets/cat/education.svg");background-repeat:repeat}
+html[data-theme="dark"] .cat.cat-education .grid-tiles{background-image:url("/assets/cat/dark-education.svg")}
+.cat.cat-math .grid-tiles{background-image:url("/assets/cat/math.svg");background-repeat:repeat}
+html[data-theme="dark"] .cat.cat-math .grid-tiles{background-image:url("/assets/cat/dark-math.svg")}
+.cat.cat-finance .grid-tiles{background-image:url("/assets/cat/finance.svg");background-repeat:repeat}
+html[data-theme="dark"] .cat.cat-finance .grid-tiles{background-image:url("/assets/cat/dark-finance.svg")}
+.cat.cat-speed .grid-tiles{background-image:url("/assets/cat/speed.svg");background-repeat:repeat}
+html[data-theme="dark"] .cat.cat-speed .grid-tiles{background-image:url("/assets/cat/dark-speed.svg")}
+.cat.cat-utilities .grid-tiles{background-image:url("/assets/cat/utilities.svg");background-repeat:repeat}
+html[data-theme="dark"] .cat.cat-utilities .grid-tiles{background-image:url("/assets/cat/dark-utilities.svg")}
+.cat.cat-av .grid-tiles{background-image:url("/assets/cat/av.svg");background-repeat:repeat}
+html[data-theme="dark"] .cat.cat-av .grid-tiles{background-image:url("/assets/cat/dark-av.svg")}
 .cat .grid-tiles{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
 .cat-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px;padding-bottom:8px;border-bottom:2px solid var(--gold)}
 .cat-head h2{margin:0;font-size:1.05rem}
