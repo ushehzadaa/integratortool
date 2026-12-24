@@ -87,10 +87,10 @@ details.faq p{color:var(--muted);margin:8px 0 0}
 .related a{display:inline-block;padding:7px 12px;border:1px solid var(--border);border-radius:999px;text-decoration:none;background:var(--surface);font-size:.92rem}
 
 /* home + category tiles (compact) */
-.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 22px;align-items:start}
-.cat{margin:0;min-width:0}
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
+.cat{margin:0;min-width:0;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 14px 16px;box-shadow:var(--shadow)}
 .cat .grid-tiles{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
-.cat-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}
+.cat-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px;padding-bottom:8px;border-bottom:2px solid var(--gold)}
 .cat-head h2{margin:0;font-size:1.05rem}
 .cat-head h2 a{color:var(--text);text-decoration:none}
 .cat-head h2 a:hover{color:var(--primary)}
