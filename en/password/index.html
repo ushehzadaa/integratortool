@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f766e">
+<script>(function(){try{var t=localStorage.getItem('theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
 <title>Strong Password Generator | Random and Secure Passwords</title>
 <meta name="description" content="Generate a strong random password in your browser. Choose length and characters. Nothing is stored or sent.">
 <meta name="keywords" content="password generator, strong password generator, random password, secure password maker">
@@ -16,7 +18,15 @@
 <meta property="og:description" content="Generate a strong random password in your browser. Choose length and characters. Nothing is stored or sent.">
 <meta property="og:url" content="https://integratortool.com/en/password/">
 <meta property="og:site_name" content="Integrator Tools">
-<meta name="twitter:card" content="summary">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_SA">
+<meta property="og:image" content="https://integratortool.com/assets/thumbs/en/password.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Strong Password Generator | Random and Secure Passwords">
+<meta name="twitter:description" content="Generate a strong random password in your browser. Choose length and characters. Nothing is stored or sent.">
+<meta name="twitter:image" content="https://integratortool.com/assets/thumbs/en/password.png">
 <link rel="stylesheet" href="/assets/site.css">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Strong Password Generator", "description": "Generate a strong random password in your browser. Choose length and characters. Nothing is stored or sent.", "url": "https://integratortool.com/en/password/", "inLanguage": "en-US", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it safe to generate a password on a website?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if the generator runs in your browser and sends nothing to a server. This tool works that way."}}, {"@type": "Question", "name": "Why are some look-alike characters missing?", "acceptedAnswer": {"@type": "Answer", "text": "Characters such as I, l, 1, O, 0 and o are easy to confuse when you type a password from paper, so you can exclude them."}}, {"@type": "Question", "name": "How long should a password be?", "acceptedAnswer": {"@type": "Answer", "text": "At least 12 characters, and 16 or more for important accounts such as email and banking."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://integratortool.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Utilities", "item": "https://integratortool.com/en/utilities/"}]}]</script>
 </head>
@@ -28,7 +38,12 @@
       <a href="/en/">Home</a>
       <a href="/en/education/">Teachers &amp; Education</a><a href="/en/math/">Math</a><a href="/en/finance/">Finance</a><a href="/en/speed/">Speed &amp; Reaction Tests</a><a href="/en/utilities/">Utilities</a><a href="/en/av/">AV &amp; Network Tools</a>
     </nav>
-    <a class="lang" href="/ar/password/" hreflang="ar">العربية</a>
+    <div class="tools-btns">
+      <button id="themeBtn" class="iconbtn" type="button" aria-label="Night mode" title="Night mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <a class="lang" href="/ar/password/" hreflang="ar">العربية</a>
+    </div>
   </div>
 </header>
 <main class="wrap">
@@ -74,6 +89,7 @@
     <div><strong>All tools</strong><ul><li><a href="/en/grade/">Quick Grade Calculator</a></li><li><a href="/en/gpa/">GPA Calculator</a></li><li><a href="/en/percentage/">Percentage Calculator</a></li><li><a href="/en/tip/">Tip Calculator</a></li><li><a href="/en/loan/">Loan Calculator</a></li><li><a href="/en/mortgage/">Mortgage Calculator</a></li><li><a href="/en/password/">Password Generator</a></li><li><a href="/en/click-counter/">Click Counter</a></li><li><a href="/en/reaction/">Reaction Time Test</a></li><li><a href="/en/keyboard-cps/">Keyboard CPS Test</a></li><li><a href="/tools/led-wall-designer/">LED Wall Designer</a></li></ul></div>
   </div>
 </footer>
+<script>(function(){var r=document.documentElement,b=document.getElementById('themeBtn');if(!b)return;b.addEventListener('click',function(){var t=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(e){}});})();</script>
 <script>window.S = {"len": "Length", "up": "Uppercase (A-Z)", "lo": "Lowercase (a-z)", "nu": "Numbers (0-9)", "sy": "Symbols (!@#$…)", "amb": "Exclude look-alike characters (I, l, 1, O, 0, o)", "gen": "Generate new password", "copy": "Copy", "copied": "Copied to clipboard.", "weak": "Weak", "medium": "Medium", "strong": "Strong", "pickOne": "Select at least one character type.", "bits": "Entropy: {b} bits", "note": "Generated in your browser with a cryptographic random generator. Nothing is sent or stored."};</script>
 <script>
 (function(){

@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f766e">
+<script>(function(){try{var t=localStorage.getItem('theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
 <title>حاسبة النسبة المئوية | نسبة من عدد ونسبة التغير أونلاين</title>
 <meta name="description" content="احسب X% من Y، وكم بالمئة تمثل X من Y، ونسبة التغير بين عددين.">
 <meta name="keywords" content="حاسبة النسبة المئوية, حساب النسبة, نسبة من عدد, نسبة التغير, كم بالمئة">
@@ -16,7 +18,15 @@
 <meta property="og:description" content="احسب X% من Y، وكم بالمئة تمثل X من Y، ونسبة التغير بين عددين.">
 <meta property="og:url" content="https://integratortool.com/ar/percentage/">
 <meta property="og:site_name" content="أدوات Integrator">
-<meta name="twitter:card" content="summary">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://integratortool.com/assets/thumbs/ar/percentage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="حاسبة النسبة المئوية | نسبة من عدد ونسبة التغير أونلاين">
+<meta name="twitter:description" content="احسب X% من Y، وكم بالمئة تمثل X من Y، ونسبة التغير بين عددين.">
+<meta name="twitter:image" content="https://integratortool.com/assets/thumbs/ar/percentage.png">
 <link rel="stylesheet" href="/assets/site.css">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "حاسبة النسبة المئوية", "description": "احسب X% من Y، وكم بالمئة تمثل X من Y، ونسبة التغير بين عددين.", "url": "https://integratortool.com/ar/percentage/", "inLanguage": "ar-SA", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف أجد نسبة من عدد؟", "acceptedAnswer": {"@type": "Answer", "text": "اقسم النسبة على 100 ثم اضربها في العدد. مثلاً 15% من 240 تساوي 36."}}, {"@type": "Question", "name": "كيف أحسب نسبة الزيادة أو النقصان؟", "acceptedAnswer": {"@type": "Answer", "text": "اطرح القيمة الأولى من الثانية، ثم اقسم الناتج على القيمة الأولى واضربه في 100."}}, {"@type": "Question", "name": "ما الفرق بين النسبة المئوية والنقاط المئوية؟", "acceptedAnswer": {"@type": "Answer", "text": "الانتقال من 10% إلى 15% هو 5 نقاط مئوية، لكنه زيادة نسبية بمقدار 50%."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://integratortool.com/ar/"}, {"@type": "ListItem", "position": 2, "name": "الرياضيات", "item": "https://integratortool.com/ar/math/"}]}]</script>
 </head>
@@ -28,7 +38,12 @@
       <a href="/ar/">الرئيسية</a>
       <a href="/ar/education/">المعلمون والتعليم</a><a href="/ar/math/">الرياضيات</a><a href="/ar/finance/">المال والتمويل</a><a href="/ar/speed/">اختبارات السرعة ورد الفعل</a><a href="/ar/utilities/">أدوات مساعدة</a><a href="/ar/av/">أدوات AV والشبكات</a>
     </nav>
-    <a class="lang" href="/en/percentage/" hreflang="en">English</a>
+    <div class="tools-btns">
+      <button id="themeBtn" class="iconbtn" type="button" aria-label="الوضع الليلي" title="الوضع الليلي">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <a class="lang" href="/en/percentage/" hreflang="en">English</a>
+    </div>
   </div>
 </header>
 <main class="wrap">
@@ -79,6 +94,7 @@
     <div><strong>كل الأدوات</strong><ul><li><a href="/ar/grade/">حاسبة الدرجات السريعة</a></li><li><a href="/ar/gpa/">حاسبة المعدل التراكمي</a></li><li><a href="/ar/percentage/">حاسبة النسبة المئوية</a></li><li><a href="/ar/tip/">حاسبة الإكرامية</a></li><li><a href="/ar/loan/">حاسبة القرض</a></li><li><a href="/ar/mortgage/">حاسبة الرهن العقاري</a></li><li><a href="/ar/password/">مولد كلمات المرور</a></li><li><a href="/ar/click-counter/">عداد النقرات</a></li><li><a href="/ar/reaction/">اختبار رد الفعل</a></li><li><a href="/ar/keyboard-cps/">اختبار CPS للوحة المفاتيح</a></li><li><a href="/tools/led-wall-designer/">مصمم شاشات LED</a></li></ul></div>
   </div>
 </footer>
+<script>(function(){var r=document.documentElement,b=document.getElementById('themeBtn');if(!b)return;b.addEventListener('click',function(){var t=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(e){}});})();</script>
 <script>window.S = {"c1": "ما هي X% من Y؟", "c1x": "النسبة (X)", "c1y": "من (Y)", "c1r": "الناتج", "c2": "X كم بالمئة من Y؟", "c2x": "الجزء (X)", "c2y": "الكل (Y)", "c2r": "النسبة", "c3": "نسبة التغير من X إلى Y", "c3x": "من (X)", "c3y": "إلى (Y)", "c3r": "التغير", "inc": "زيادة", "dec": "نقصان", "na": "أدخل أرقاماً، وتأكد أن المقام ليس صفراً."};</script>
 <script>
 (function(){

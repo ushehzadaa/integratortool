@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f766e">
+<script>(function(){try{var t=localStorage.getItem('theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
 <title>Teachers &amp; Education Calculators | Grade and GPA Tools</title>
 <meta name="description" content="Free grade and GPA calculators for teachers and students.">
 <meta name="keywords" content="teacher tools, grade calculator, GPA calculator, education calculators">
@@ -16,7 +18,15 @@
 <meta property="og:description" content="Free grade and GPA calculators for teachers and students.">
 <meta property="og:url" content="https://integratortool.com/en/education/">
 <meta property="og:site_name" content="Integrator Tools">
-<meta name="twitter:card" content="summary">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_SA">
+<meta property="og:image" content="https://integratortool.com/assets/thumbs/en/grade.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Teachers &amp; Education Calculators | Grade and GPA Tools">
+<meta name="twitter:description" content="Free grade and GPA calculators for teachers and students.">
+<meta name="twitter:image" content="https://integratortool.com/assets/thumbs/en/grade.png">
 <link rel="stylesheet" href="/assets/site.css">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Teachers & Education", "description": "Free grade and GPA calculators for teachers and students.", "url": "https://integratortool.com/en/education/", "inLanguage": "en-US"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://integratortool.com/en/"}]}]</script>
 </head>
@@ -28,14 +38,19 @@
       <a href="/en/">Home</a>
       <a href="/en/education/">Teachers &amp; Education</a><a href="/en/math/">Math</a><a href="/en/finance/">Finance</a><a href="/en/speed/">Speed &amp; Reaction Tests</a><a href="/en/utilities/">Utilities</a><a href="/en/av/">AV &amp; Network Tools</a>
     </nav>
-    <a class="lang" href="/ar/education/" hreflang="ar">العربية</a>
+    <div class="tools-btns">
+      <button id="themeBtn" class="iconbtn" type="button" aria-label="Night mode" title="Night mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <a class="lang" href="/ar/education/" hreflang="ar">العربية</a>
+    </div>
   </div>
 </header>
 <main class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/en/">Home</a> / <span>Teachers &amp; Education</span></nav>
   <h1>Teachers &amp; Education</h1>
-  <p class="lead">Free grade and GPA calculators for teachers and students.</p>
-  <section class="grid-tiles"><a class="tile" href="/en/grade/"><h3>Quick Grade Calculator</h3><p>See every score and letter grade for a test in one chart. Custom grade scale, wrong-answer tally and print.</p><span class="go">Open tool</span></a><a class="tile" href="/en/gpa/"><h3>GPA Calculator</h3><p>Calculate your semester and cumulative GPA on the 4.0 scale. Add courses, credits and prior GPA.</p><span class="go">Open tool</span></a></section>
+  <p class="cat-page-intro">Free grade and GPA calculators for teachers and students.</p>
+  <section class="grid-tiles"><a class="tile" href="/en/grade/"><img src="/assets/thumbs/en/grade.png" alt="Quick Grade Calculator for Teachers" width="1200" height="630" loading="lazy" decoding="async"><div class="t"><h3>Quick Grade Calculator</h3><p>See every score and letter grade for a test in one chart. Custom grade scale, wrong-answer tally and print.</p></div></a><a class="tile" href="/en/gpa/"><img src="/assets/thumbs/en/gpa.png" alt="College GPA Calculator" width="1200" height="630" loading="lazy" decoding="async"><div class="t"><h3>GPA Calculator</h3><p>Calculate your semester and cumulative GPA on the 4.0 scale. Add courses, credits and prior GPA.</p></div></a></section>
 </main>
 <footer class="site-footer">
   <div class="wrap grid-foot">
@@ -44,5 +59,6 @@
     <div><strong>All tools</strong><ul><li><a href="/en/grade/">Quick Grade Calculator</a></li><li><a href="/en/gpa/">GPA Calculator</a></li><li><a href="/en/percentage/">Percentage Calculator</a></li><li><a href="/en/tip/">Tip Calculator</a></li><li><a href="/en/loan/">Loan Calculator</a></li><li><a href="/en/mortgage/">Mortgage Calculator</a></li><li><a href="/en/password/">Password Generator</a></li><li><a href="/en/click-counter/">Click Counter</a></li><li><a href="/en/reaction/">Reaction Time Test</a></li><li><a href="/en/keyboard-cps/">Keyboard CPS Test</a></li><li><a href="/tools/led-wall-designer/">LED Wall Designer</a></li></ul></div>
   </div>
 </footer>
+<script>(function(){var r=document.documentElement,b=document.getElementById('themeBtn');if(!b)return;b.addEventListener('click',function(){var t=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(e){}});})();</script>
 </body>
 </html>
