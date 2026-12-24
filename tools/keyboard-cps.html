@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار سرعة الضغط على لوحة المفاتيح | Keyboard CPS Test</title>
+<meta name="description" content="اختبر سرعة ضغطك على أي مفتاح. اختر المفتاح والمدة، واضغط بأقصى سرعة لتعرف عدد الضغطات في الثانية. | Test your keyboard CPS with any key.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ===== THEME: calm teal, warm cream, gold highlights ===== */
+:root{
+  --bg:#faf8f3;
+  --surface:#ffffff;
+  --text:#1f2937;
+  --muted:#5b6472;
+  --border:#e6e0d0;
+  --primary:#0f766e;
+  --primary-hover:#0b5f58;
+  --primary-text:#ffffff;
+  --gold:#c9a227;
+  --success:#15803d;
+  --radius:14px;
+  --font-ar:"Noto Sans Arabic",Tahoma,"Segoe UI",sans-serif;
+  --font-en:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+/* ======================================================== */
+
+*{box-sizing:border-box}
+html[lang="ar"] body{font-family:var(--font-ar)}
+html[lang="en"] body{font-family:var(--font-en)}
+body{
+  margin:0;min-height:100vh;display:flex;justify-content:center;
+  padding:28px 16px;background:var(--bg);color:var(--text);
+}
+.wrap{width:100%;max-width:720px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.lang-btn{
+  font:inherit;font-weight:600;padding:8px 14px;border-radius:999px;cursor:pointer;
+  background:transparent;color:var(--primary);border:1.5px solid var(--primary);
+}
+.lang-btn:hover{background:var(--primary);color:var(--primary-text)}
+h1{margin:6px 0 4px;font-size:clamp(1.6rem,4vw,2.1rem);line-height:1.25}
+.gold-line{width:64px;height:4px;border-radius:4px;background:var(--gold);margin:0 0 12px}
+.lead{margin:0 0 22px;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin-bottom:18px}
+.controls{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}
+.field{display:flex;flex-direction:column;gap:6px;min-width:150px}
+.field label{font-size:.88rem;color:var(--muted)}
+select,.keybtn{
+  font:inherit;padding:11px 12px;border:1px solid var(--border);
+  border-radius:10px;background:var(--surface);color:var(--text);
+}
+.keybtn{font-weight:700;cursor:pointer;border:2px solid var(--primary);min-height:46px}
+.keybtn.listening{background:var(--primary);color:var(--primary-text)}
+.btn{
+  font:inherit;font-weight:600;padding:12px 22px;border-radius:10px;border:0;cursor:pointer;
+  background:var(--primary);color:var(--primary-text);
+}
+.btn:hover{background:var(--primary-hover)}
+.btn.secondary{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn.secondary:hover{background:#f3f0e7}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn:focus-visible,.keybtn:focus-visible,select:focus-visible,.lang-btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.stat{border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center;background:#fdfcf9}
+.stat .v{font-size:1.6rem;font-weight:700;font-family:var(--font-en)}
+.stat .k{font-size:.8rem;color:var(--muted);margin-top:4px}
+.stat.hit .v{color:var(--primary)}
+.stat.best .v{color:var(--gold)}
+
+.status{margin-top:16px;min-height:1.4em;color:var(--muted);text-align:center}
+.final{text-align:center;font-size:1.1rem;font-weight:700;color:var(--success);margin-top:8px;min-height:1.4em}
+
+.howto h2{font-size:1.15rem;margin:0 0 10px}
+.howto ol{margin:0;padding-inline-start:22px;color:var(--muted);line-height:1.8}
+.note{font-size:.85rem;color:var(--muted);margin-top:12px}
+
+@media (max-width:560px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .field{min-width:100%}
+  .btn{width:100%}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="topbar">
+    <span></span>
+    <button class="lang-btn" id="langBtn" type="button">English</button>
+  </div>
+  <h1 id="title"></h1>
+  <div class="gold-line"></div>
+  <p class="lead" id="lead"></p>
+
+  <section class="card">
+    <div class="controls">
+      <div class="field">
+        <label for="keyBtn" id="keyLabel"></label>
+        <button class="keybtn" id="keyBtn" type="button"></button>
+      </div>
+      <div class="field">
+        <label for="time" id="timeLabel"></label>
+        <select id="time"></select>
+      </div>
+      <button class="btn" id="start" type="button"></button>
+      <button class="btn secondary" id="reset" type="button"></button>
+    </div>
+
+    <div class="stats">
+      <div class="stat hit"><div class="v" id="hits">0</div><div class="k" id="kHits"></div></div>
+      <div class="stat"><div class="v" id="timeLeft">10.00</div><div class="k" id="kLeft"></div></div>
+      <div class="stat"><div class="v" id="speed">0.00</div><div class="k" id="kSpeed"></div></div>
+      <div class="stat best"><div class="v" id="max">0.00</div><div class="k" id="kMax"></div></div>
+    </div>
+
+    <div class="status" id="status"></div>
+    <div class="final" id="final"></div>
+  </section>
+
+  <section class="card howto">
+    <h2 id="aboutH"></h2>
+    <p class="lead" style="margin:0 0 12px" id="aboutP"></p>
+    <ol>
+      <li id="step1"></li>
+      <li id="step2"></li>
+      <li id="step3"></li>
+      <li id="step4"></li>
+      <li id="step5"></li>
+    </ol>
+    <p class="note" id="note"></p>
+  </section>
+</main>
+
+<script>
+(function(){
+  const I18N = {
+    ar: {
+      title:'اختبار سرعة الضغط على لوحة المفاتيح',
+      docTitle:'اختبار سرعة الضغط على لوحة المفاتيح | Keyboard CPS Test',
+      lead:'اختبر سرعة ضغطك على أي مفتاح!',
+      keyLabel:'المفتاح (اضغط عليه ثم اختر مفتاحاً)',
+      keyPress:'اضغط على مفتاح...',
+      timeLabel:'المدة',
+      times:[[5,'5 ثوانٍ'],[10,'10 ثوانٍ'],[15,'15 ثانية'],[30,'30 ثانية'],[60,'60 ثانية']],
+      start:'ابدأ', reset:'إعادة',
+      kHits:'عدد الضغطات', kLeft:'الوقت المتبقي (ث)', kSpeed:'سرعتك (CPS)', kMax:'أفضل نتيجة',
+      space:'المسافة',
+      idle:'اختر المفتاح والمدة، ثم اضغط ابدأ أو اضغط المفتاح مباشرة.',
+      ready:k=>'اضغط '+k+' الآن، أو اضغط ابدأ.',
+      go:'ابدأ!',
+      keySet:k=>'تم اختيار المفتاح '+k+'. اختر المدة ثم اضغط ابدأ.',
+      blocked:'لا يمكن اختبار هذا المفتاح. جرّب مفتاحاً آخر.',
+      listen:'اضغط المفتاح الذي تريد اختباره.',
+      finished:'انتهى الاختبار. اضغط إعادة لتجربة أخرى.',
+      result:(c,h,d)=>'النتيجة النهائية: '+c+' CPS ('+h+' ضغطة في '+d+' ثانية)',
+      aboutH:'ما هو اختبار سرعة الضغط على لوحة المفاتيح؟',
+      aboutP:'يقيس هذا الاختبار عدد الضغطات التي تقوم بها في الثانية. يعمل مع معظم المفاتيح مثل WASD والمسافة وCtrl وShift.',
+      step1:'اضغط على مربع المفتاح ثم اضغط المفتاح الذي تريد اختباره.',
+      step2:'اختر مدة الاختبار.',
+      step3:'اضغط ابدأ، أو اضغط المفتاح مباشرة لتبدأ.',
+      step4:'اضغط المفتاح بأقصى سرعة حتى ينتهي الوقت.',
+      step5:'اقرأ نتيجتك بعدد الضغطات في الثانية.',
+      note:'لا تستطيع المتصفحات قراءة مفتاح Fn أو مفتاح Windows أو مفاتيح الوسائط والاختصارات الخاصة.',
+      langBtn:'English'
+    },
+    en: {
+      title:'Keyboard CPS Test',
+      docTitle:'Keyboard CPS Test | Any Key Speed Test',
+      lead:'Check your keyboard CPS with any key!',
+      keyLabel:'Key (click, then press a key)',
+      keyPress:'Press a key...',
+      timeLabel:'Time',
+      times:[[5,'5 seconds'],[10,'10 seconds'],[15,'15 seconds'],[30,'30 seconds'],[60,'60 seconds']],
+      start:'Start', reset:'Reset',
+      kHits:'Hits', kLeft:'Time left (s)', kSpeed:'Your speed (CPS)', kMax:'Your max result',
+      space:'Space',
+      idle:'Choose a key, pick a time, then press Start or your key.',
+      ready:k=>'Press '+k+' now, or click Start.',
+      go:'Go!',
+      keySet:k=>'Key set to '+k+'. Pick a time, then press Start or your key.',
+      blocked:'That key cannot be tested. Try another key.',
+      listen:'Press the key you want to test.',
+      finished:'Test finished. Press Reset to try again.',
+      result:(c,h,d)=>'Final result: '+c+' CPS ('+h+' hits in '+d+'s)',
+      aboutH:'What is the Keyboard CPS Test?',
+      aboutP:'This tool measures how many key presses you make per second. It works with almost any key, such as WASD, Space, Ctrl or Shift.',
+      step1:'Click the key box and press the key you want to test.',
+      step2:'Choose how long the test should run.',
+      step3:'Press Start, or just press your key to begin.',
+      step4:'Press the key as fast as you can until time runs out.',
+      step5:'Read your CPS result.',
+      note:'Browsers cannot read the Fn key, the Windows key, or special media and shortcut keys.',
+      langBtn:'العربية'
+    }
+  };
+
+  let lang = 'ar';
+  try { if (localStorage.getItem('toolLang') === 'en') lang = 'en'; } catch(e){}
+
+  const $ = id => document.getElementById(id);
+  const keyBtn=$('keyBtn'), timeSel=$('time'), startBtn=$('start'), resetBtn=$('reset');
+  const hitsEl=$('hits'), timeLeftEl=$('timeLeft'), speedEl=$('speed'), maxEl=$('max');
+  const statusEl=$('status'), finalEl=$('final');
+
+  const BLOCKED = ['Fn','FnLock','Meta','OS','ContextMenu','Power','Sleep','WakeUp','LaunchMail','LaunchApp1','LaunchApp2','MediaPlayPause','MediaTrackNext','MediaTrackPrevious','MediaStop','AudioVolumeUp','AudioVolumeDown','AudioVolumeMute','BrowserSearch','BrowserHome','BrowserFavorites'];
+
+  let testCode = 'Space', testChar = null; // testChar: label for non-Space keys
+  let listening = false;
+  let state = 'idle'; // idle | ready | running | done
+  let hits = 0, startTime = 0, duration = 10, timer = null;
+  let statusFn = null, finalFn = null;
+
+  function T(){ return I18N[lang]; }
+  function keyName(){ return testCode === 'Space' ? T().space : testChar; }
+
+  function safeGet(k){ try { return Number(localStorage.getItem(k)) || 0; } catch(e){ return 0; } }
+  function safeSet(k,v){ try { localStorage.setItem(k, String(v)); } catch(e){} }
+  let best = safeGet('cpsKeyboardBest');
+
+  function setStatus(fn){ statusFn = fn; renderStatus(); }
+  function renderStatus(){ statusEl.textContent = statusFn ? statusFn() : ''; }
+  function setFinal(fn){ finalFn = fn; finalEl.textContent = fn ? fn() : ''; }
+
+  function fillTimes(){
+    const cur = Number(timeSel.value) || 10;
+    timeSel.innerHTML = T().times.map(([v,l]) => '<option value="'+v+'"'+(v===cur?' selected':'')+'>'+l+'</option>').join('');
+  }
+  function setDuration(){
+    duration = Number(timeSel.value) || 10;
+    timeLeftEl.textContent = duration.toFixed(2);
+  }
+
+  function applyLang(){
+    const t = T();
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.title = t.docTitle;
+    $('title').textContent = t.title;
+    $('lead').textContent = t.lead;
+    $('keyLabel').textContent = t.keyLabel;
+    $('timeLabel').textContent = t.timeLabel;
+    $('langBtn').textContent = t.langBtn;
+    startBtn.textContent = t.start;
+    resetBtn.textContent = t.reset;
+    $('kHits').textContent = t.kHits;
+    $('kLeft').textContent = t.kLeft;
+    $('kSpeed').textContent = t.kSpeed;
+    $('kMax').textContent = t.kMax;
+    $('aboutH').textContent = t.aboutH;
+    $('aboutP').textContent = t.aboutP;
+    $('step1').textContent = t.step1;
+    $('step2').textContent = t.step2;
+    $('step3').textContent = t.step3;
+    $('step4').textContent = t.step4;
+    $('step5').textContent = t.step5;
+    $('note').textContent = t.note;
+    fillTimes();
+    if (listening) keyBtn.textContent = t.keyPress; else keyBtn.textContent = keyName();
+    if (state === 'idle') setDuration();
+    renderStatus();
+    if (finalFn) finalEl.textContent = finalFn();
+  }
+
+  $('langBtn').addEventListener('click', () => {
+    lang = lang === 'ar' ? 'en' : 'ar';
+    try { localStorage.setItem('toolLang', lang); } catch(e){}
+    applyLang();
+  });
+
+  maxEl.textContent = best.toFixed(2);
+
+  keyBtn.addEventListener('click', () => {
+    if (state === 'running') return;
+    listening = true;
+    keyBtn.classList.add('listening');
+    keyBtn.textContent = T().keyPress;
+    setStatus(() => T().listen);
+  });
+
+  timeSel.addEventListener('change', () => { if (state !== 'running') setDuration(); });
+
+  function setReady(){
+    state = 'ready';
+    hits = 0;
+    setDuration();
+    hitsEl.textContent = '0';
+    speedEl.textContent = '0.00';
+    setFinal(null);
+    setStatus(() => T().ready(keyName()));
+  }
+
+  function beginRun(){
+    state = 'running';
+    hits = 1;
+    startTime = performance.now();
+    hitsEl.textContent = '1';
+    setFinal(null);
+    setStatus(() => T().go);
+    timer = setInterval(tick, 30);
+    startBtn.disabled = true;
+    timeSel.disabled = true;
+  }
+
+  function tick(){
+    const elapsed = (performance.now() - startTime) / 1000;
+    if (elapsed >= duration) { finish(); return; }
+    timeLeftEl.textContent = Math.max(0, duration - elapsed).toFixed(2);
+    speedEl.textContent = (hits / Math.max(elapsed, 0.001)).toFixed(2);
+  }
+
+  function finish(){
+    clearInterval(timer);
+    timer = null;
+    state = 'done';
+    const cps = hits / duration;
+    timeLeftEl.textContent = '0.00';
+    speedEl.textContent = cps.toFixed(2);
+    hitsEl.textContent = String(hits);
+    const h = hits, d = duration;
+    setFinal(() => T().result(cps.toFixed(2), h, d));
+    setStatus(() => T().finished);
+    if (cps > best) {
+      best = cps;
+      safeSet('cpsKeyboardBest', best);
+      maxEl.textContent = best.toFixed(2);
+    }
+    startBtn.disabled = false;
+    timeSel.disabled = false;
+  }
+
+  function resetTest(){
+    clearInterval(timer);
+    timer = null;
+    listening = false;
+    keyBtn.classList.remove('listening');
+    keyBtn.textContent = keyName();
+    state = 'idle';
+    hits = 0;
+    setDuration();
+    hitsEl.textContent = '0';
+    speedEl.textContent = '0.00';
+    setFinal(null);
+    setStatus(() => T().idle);
+    startBtn.disabled = false;
+    timeSel.disabled = false;
+  }
+
+  startBtn.addEventListener('click', () => {
+    if (state === 'running') return;
+    if (state === 'done' || state === 'idle') setReady();
+    if (state === 'ready') beginRun();
+    startBtn.blur();
+  });
+
+  resetBtn.addEventListener('click', () => { resetTest(); resetBtn.blur(); });
+
+  document.addEventListener('keydown', (e) => {
+    if (listening) {
+      if (BLOCKED.includes(e.code) || BLOCKED.includes(e.key)) {
+        setStatus(() => T().blocked);
+        e.preventDefault();
+        return;
+      }
+      e.preventDefault();
+      testCode = e.code;
+      testChar = e.code === 'Space' ? null : (e.key && e.key.length === 1 ? e.key.toUpperCase() : (e.code || e.key));
+      listening = false;
+      keyBtn.classList.remove('listening');
+      keyBtn.textContent = keyName();
+      const name = keyName();
+      setStatus(() => T().keySet(name));
+      return;
+    }
+
+    if (e.code !== testCode) return;
+    if (e.repeat) { e.preventDefault(); return; }
+
+    if (state === 'running') {
+      e.preventDefault();
+      hits++;
+      hitsEl.textContent = String(hits);
+    } else if (state === 'ready') {
+      e.preventDefault();
+      beginRun();
+    } else if (state === 'idle' || state === 'done') {
+      if (e.target && (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT')) return;
+      e.preventDefault();
+      setReady();
+      beginRun();
+    }
+  });
+
+  fillTimes();
+  setDuration();
+  setStatus(() => T().idle);
+  applyLang();
+})();
+</script>
+</body>
+</html>
